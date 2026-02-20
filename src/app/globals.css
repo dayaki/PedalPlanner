@@ -80,6 +80,17 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Setio Velo Design Variables */
+  --bg-color: #F5F5F5;
+  --text-main: #1A1A1A;
+  --text-muted: #666666;
+  --line-color: #1A1A1A;
+  --line-light: #CCCCCC;
+  --accent: #1A1A1A;
+
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-mono-setio: var(--font-space-mono), monospace;
 }
 
 .dark {
@@ -120,7 +131,324 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Setio Velo Landing Page Styles */
+.setio-landing {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-mono-setio);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.setio-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+.setio-brand-logo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.setio-nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.setio-nav-link {
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.setio-split-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.setio-left-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8% 0 48px;
+  z-index: 10;
+  background-color: var(--bg-color);
+}
+
+.setio-right-panel {
+  flex: 1;
+  position: relative;
+  background-color: #F0F0F0;
+  overflow: hidden;
+  border-left: 1px solid var(--line-light);
+}
+
+.setio-map-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(var(--line-light) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px, 80px 80px, 80px 80px;
+}
+
+.setio-hero-label {
+  font-family: var(--font-mono-setio);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.setio-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+}
+
+.setio-hero-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.setio-btn {
+  background: transparent;
+  border: 1px solid var(--text-main);
+  color: var(--text-main);
+  padding: 16px 32px;
+  font-family: var(--font-mono-setio);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.setio-btn:hover {
+  background: var(--text-main);
+  color: var(--bg-color);
+}
+
+.setio-btn-primary {
+  background: var(--text-main);
+  color: var(--bg-color);
+}
+
+.setio-route-svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.setio-animated-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: setio-draw 6s ease-in-out infinite alternate;
+}
+
+@keyframes setio-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.setio-pulse-node {
+  animation: setio-pulse 2s infinite ease-out;
+}
+
+@keyframes setio-pulse {
+  0% {
+    r: 2;
+    opacity: 1;
+  }
+
+  100% {
+    r: 12;
+    opacity: 0;
+  }
+}
+
+.setio-bottom-stats {
+  position: absolute;
+  bottom: 48px;
+  left: 48px;
+  display: flex;
+  gap: 48px;
+}
+
+.setio-stat-group {
+  border-left: 1px solid var(--line-light);
+  padding-left: 16px;
+}
+
+.setio-stat-val {
+  font-family: var(--font-display);
+  font-size: 18px;
+  display: block;
+}
+
+.setio-stat-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.setio-map-overlay-labels {
+  position: absolute;
+  top: 48px;
+  right: 48px;
+  text-align: right;
+  pointer-events: none;
+}
+
+/* Setio Velo Login Form Styles */
+.setio-form-container {
+  width: 100%;
+  max-width: 420px;
+  margin-left: 24px;
+}
+
+.setio-input-group {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.setio-input-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+.setio-form-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-light);
+  padding: 12px 0;
+  font-family: var(--font-mono-setio);
+  font-size: 14px;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.setio-form-input:focus {
+  border-bottom-color: var(--text-main);
+}
+
+.setio-form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.setio-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.setio-checkbox-label input {
+  accent-color: var(--text-main);
+}
+
+.setio-forgot-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.setio-forgot-link:hover {
+  border-bottom-color: var(--text-muted);
+}
+
+.setio-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 32px 0;
+  color: var(--line-light);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.setio-divider::before,
+.setio-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.setio-divider:not(:empty)::before {
+  margin-right: 1.5em;
+}
+
+.setio-divider:not(:empty)::after {
+  margin-left: 1.5em;
+}
+
+.setio-social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.setio-btn-social {
+  padding: 14px;
+  font-size: 10px;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.setio-telemetry-node {
+  position: absolute;
+  font-family: var(--font-mono-setio);
+  font-size: 10px;
+  color: var(--text-muted);
+  pointer-events: none;
 }
