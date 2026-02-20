@@ -1,28 +1,21 @@
 import Link from 'next/link';
+import SetioNavbar from "@/components/layout/SetioNavbar";
 
 export default function Home() {
   return (
     <div className="setio-landing">
-      <header className="setio-header">
-        <div className="setio-brand-logo">SETIO®VELO</div>
-        <nav className="setio-nav-links">
-          <Link href="/explore" className="setio-nav-link">Discover</Link>
-          <Link href="#" className="setio-nav-link">Analysis</Link>
-          <Link href="#" className="setio-nav-link">Community</Link>
-          <Link href="/auth/login" className="setio-nav-link" style={{ opacity: 0.5 }}>Login</Link>
-        </nav>
-      </header>
+      <SetioNavbar transparent />
 
       <div className="setio-split-layout">
         <section className="setio-left-panel">
           <span className="setio-hero-label">Route Planner V1.0</span>
           <h1 className="setio-hero-title">Discover the world’s most iconic cycling routes.</h1>
           <div className="setio-hero-actions">
-            <Link href="/auth/signup">
-              <button className="setio-btn setio-btn-primary">Sign Up Now</button>
+            <Link href="/auth/signup" className="setio-btn setio-btn-primary">
+              Sign Up Now
             </Link>
-            <Link href="/explore">
-              <button className="setio-btn">Explore Routes</button>
+            <Link href="/explore" className="setio-btn">
+              Explore Routes
             </Link>
           </div>
 

@@ -71,7 +71,7 @@ export default function ForgotPasswordPage() {
                             />
                         </div>
 
-                        <div className="setio-hero-actions">
+                        <div className="setio-auth-actions">
                             <button type="submit" className="setio-btn setio-btn-primary" disabled={loading || success} style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "8px" }}>
                                 {loading && <Loader2 className="h-4 w-4 animate-spin" />}
                                 {success ? "Vector Transmitted" : "Initialize Recovery"}

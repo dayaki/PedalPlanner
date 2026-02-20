@@ -38,7 +38,7 @@ export default function Navbar() {
     router.refresh();
   };
 
-  if (pathname === "/" || pathname === "/auth/login" || pathname === "/auth/signup" || pathname === "/auth/forgot-password" || pathname === "/explore") return null;
+  if (pathname === "/" || pathname === "/auth/login" || pathname === "/auth/signup" || pathname === "/auth/forgot-password" || pathname === "/explore" || pathname === "/discover") return null;
 
   return (
     <nav className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
@@ -56,6 +56,13 @@ export default function Navbar() {
               >
                 <Compass className="h-4 w-4" />
                 Explore
+              </Link>
+              <Link
+                href="/discover"
+                className="flex items-center gap-1.5 text-sm text-gray-600 hover:text-green-700 transition-colors"
+              >
+                <Map className="h-4 w-4" />
+                Discover
               </Link>
               {user && (
                 <>

@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import type { CycleRoute } from "@/types/route";
 import Link from "next/link";
+import SetioNavbar from "@/components/layout/SetioNavbar";
 
 export default async function ExplorePage() {
   const supabase = await createClient();
@@ -16,15 +17,7 @@ export default async function ExplorePage() {
 
   return (
     <div className="setio-landing" style={{ height: "100vh", overflowX: "hidden", position: "relative" }}>
-      <header className="setio-header" style={{ position: "fixed", background: "rgba(245, 245, 245, 0.9)", backdropFilter: "blur(10px)", borderBottom: "1px solid var(--line-light)" }}>
-        <Link href="/" className="setio-brand-logo">SETIO®VELO</Link>
-        <nav className="setio-nav-links">
-          <Link href="/explore" className="setio-nav-link" style={{ borderBottom: "1px solid var(--text-main)" }}>Discover</Link>
-          <Link href="#" className="setio-nav-link">Analysis</Link>
-          <Link href="#" className="setio-nav-link">Community</Link>
-          <Link href="/auth/login" className="setio-nav-link" style={{ opacity: 0.5 }}>Login</Link>
-        </nav>
-      </header>
+      <SetioNavbar />
 
       <main className="setio-main-container">
         <h1 className="setio-page-title">Explore Routes</h1>

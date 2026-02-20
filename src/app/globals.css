@@ -239,6 +239,10 @@
 }
 
 .setio-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
   background: transparent;
   border: 1px solid var(--text-main);
   color: var(--text-main);
@@ -544,7 +548,7 @@
   max-width: 420px;
 }
 
-.setio-hero-actions {
+.setio-auth-actions {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -745,4 +749,128 @@
   width: 100%;
   height: 100%;
   padding: 40px;
+}
+
+/* Setio Velo Discover Page Styles (Alternative) */
+.setio-discover-main {
+  padding-top: 100px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.setio-discover-filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.setio-discover-select {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-color);
+  font-family: var(--font-mono-setio);
+  font-size: 11px;
+  padding: 4px 0;
+  cursor: pointer;
+  outline: none;
+  min-width: 120px;
+}
+
+.setio-discover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 40px;
+  padding-bottom: 48px;
+  overflow-y: auto;
+}
+
+.setio-discover-card {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.setio-discover-card:hover {
+  transform: translateY(-4px);
+}
+
+.setio-discover-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #E0E0E0;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line-light);
+}
+
+.setio-discover-path {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+}
+
+.setio-discover-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--text-main);
+  color: var(--bg-color);
+  padding: 4px 8px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.setio-discover-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setio-discover-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.setio-discover-meta {
+  display: flex;
+  gap: 24px;
+}
+
+.setio-discover-meta-item {
+  border-left: 1px solid var(--line-light);
+  padding-left: 12px;
+}
+
+.setio-discover-meta-val {
+  font-family: var(--font-mono-setio);
+  font-size: 13px;
+  display: block;
+}
+
+.setio-discover-meta-label {
+  font-size: 8px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.setio-discover-page-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono-setio);
 }
