@@ -620,3 +620,129 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
+
+/* Setio Velo Explore Page Styles */
+.setio-main-container {
+  padding: 120px 48px 48px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.setio-filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--line-light);
+  padding-bottom: 24px;
+}
+
+.setio-filter-group {
+  display: flex;
+  gap: 24px;
+}
+
+.setio-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setio-filter-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+}
+
+.setio-filter-select {
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono-setio);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding-right: 20px;
+  outline: none;
+}
+
+.setio-routes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 40px;
+}
+
+.setio-route-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-light);
+  transition: border-color 0.3s ease;
+  background: white;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.setio-route-card:hover {
+  border-color: var(--text-main);
+}
+
+.setio-route-preview {
+  height: 240px;
+  background-color: #f0f0f0;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.setio-route-content {
+  padding: 24px;
+}
+
+.setio-route-meta {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.setio-route-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.setio-route-stats {
+  display: flex;
+  gap: 24px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 16px;
+}
+
+.setio-page-title {
+  font-family: var(--font-display);
+  font-size: 48px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.setio-page-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 48px;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono-setio);
+}
+
+.setio-route-svg-thumb {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 40px;
+}
