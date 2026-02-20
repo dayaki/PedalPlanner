@@ -452,3 +452,79 @@
   color: var(--text-muted);
   pointer-events: none;
 }
+
+/* Setio Velo Signup Form Styles */
+.setio-input-field {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-light);
+  padding: 12px 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.setio-input-field:focus {
+  border-bottom-color: var(--text-main);
+}
+
+.setio-checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 32px 0;
+  cursor: pointer;
+}
+
+.setio-checkbox-container input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--line-light);
+  margin-top: 2px;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.setio-checkbox-container input:checked {
+  background: var(--text-main);
+  border-color: var(--text-main);
+}
+
+.setio-checkbox-container input:checked::after {
+  content: '✓';
+  color: white;
+  font-size: 10px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.setio-checkbox-text {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.setio-form-footer {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.setio-switch-link {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+}
+
+.setio-switch-link span {
+  color: var(--text-main);
+  font-weight: 700;
+  text-decoration: underline;
+}
