@@ -1,7 +1,33 @@
+"use client";
+
 import Link from 'next/link';
 import SetioNavbar from "@/components/layout/SetioNavbar";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import type { User } from "@supabase/supabase-js";
 
 export default function Home() {
+  const [user, setUser] = useState<User | null>(null);
+  const supabase = createClient();
+
+  useEffect(() => {
+    const getUser = async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      setUser(user);
+    };
+    getUser();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, [supabase.auth]);
+
   return (
     <div className="setio-landing">
       <SetioNavbar transparent />
@@ -11,9 +37,15 @@ export default function Home() {
           <span className="setio-hero-label">Route Planner V1.0</span>
           <h1 className="setio-hero-title">Discover the world’s most iconic cycling routes.</h1>
           <div className="setio-hero-actions">
-            <Link href="/auth/signup" className="setio-btn setio-btn-primary">
-              Sign Up Now
-            </Link>
+            {user ? (
+              <Link href="/dashboard" className="setio-btn setio-btn-primary">
+                Go to Dashboard
+              </Link>
+            ) : (
+              <Link href="/auth/signup" className="setio-btn setio-btn-primary">
+                Sign Up Now
+              </Link>
+            )}
             <Link href="/explore" className="setio-btn">
               Explore Routes
             </Link>

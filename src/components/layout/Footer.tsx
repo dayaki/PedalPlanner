@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 export default function Footer() {
   const pathname = usePathname();
 
-  if (pathname === "/" || pathname === "/auth/login" || pathname === "/auth/signup" || pathname === "/auth/forgot-password" || pathname === "/explore" || pathname === "/discover") return null;
+  if (pathname === "/" || pathname === "/auth/login" || pathname === "/auth/signup" || pathname === "/auth/forgot-password" || pathname === "/explore" || pathname === "/discover" || pathname === "/community") return null;
 
   return (
     <footer className="border-t bg-gray-50">

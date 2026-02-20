@@ -874,3 +874,93 @@
   letter-spacing: 0.05em;
   font-family: var(--font-mono-setio);
 }
+
+/* Setio Velo Community Coming Soon Styles */
+.setio-community-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 48px;
+  z-index: 10;
+  height: 100vh;
+}
+
+.setio-community-label {
+  font-family: var(--font-mono-setio);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.setio-community-teaser {
+  max-width: 540px;
+  margin-bottom: 40px;
+}
+
+.setio-community-text {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--text-main);
+  font-weight: 400;
+}
+
+.setio-community-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line-light);
+  padding: 8px 20px;
+  font-family: var(--font-mono-setio);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.setio-community-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: setio-pulse 2s ease-in-out infinite;
+}
+
+@keyframes setio-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.setio-community-heading {
+  font-family: var(--font-display);
+  font-size: 96px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  margin-bottom: 32px;
+}
+
+.setio-community-grid-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background-image: radial-gradient(var(--text-main) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.05;
+  animation: setio-grid-drift 60s linear infinite;
+}
+
+@keyframes setio-grid-drift {
+  from { background-position: 0 0; }
+  to { background-position: 400px 400px; }
+}

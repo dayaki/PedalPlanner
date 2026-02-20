@@ -38,7 +38,7 @@ export default function Navbar() {
     router.refresh();
   };
 
-  if (pathname === "/" || pathname === "/auth/login" || pathname === "/auth/signup" || pathname === "/auth/forgot-password" || pathname === "/explore" || pathname === "/discover") return null;
+  if (pathname === "/" || pathname === "/auth/login" || pathname === "/auth/signup" || pathname === "/auth/forgot-password" || pathname === "/explore" || pathname === "/discover" || pathname === "/community") return null;
 
   return (
     <nav className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
