@@ -91,7 +91,7 @@ export default function LoginPage() {
                 <label className="setio-checkbox-label">
                   <input type="checkbox" /> Remember me
                 </label>
-                <Link href="#" className="setio-forgot-link">Forgot Password?</Link>
+                <Link href="/auth/forgot-password" className="setio-forgot-link">Forgot Password?</Link>
               </div>
 
               <button type="submit" className="setio-btn setio-btn-primary" disabled={loading} style={{ width: "100%", marginBottom: "16px", display: "flex", justifyContent: "center", alignItems: "center", gap: "8px" }}>

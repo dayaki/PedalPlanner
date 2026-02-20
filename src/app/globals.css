@@ -528,3 +528,95 @@
   font-weight: 700;
   text-decoration: underline;
 }
+
+/* Setio Velo Forgot Password Form Styles */
+.setio-instruction-text {
+  font-family: var(--font-mono-setio);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  max-width: 400px;
+}
+
+.setio-form-group {
+  margin-bottom: 32px;
+  max-width: 420px;
+}
+
+.setio-hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 420px;
+}
+
+.setio-btn-back {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  width: fit-content;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-family: var(--font-mono-setio);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.setio-btn-back:hover {
+  background: transparent;
+  color: var(--text-main);
+  text-decoration: underline;
+}
+
+.setio-abstract-path {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 60%;
+  opacity: 0.8;
+}
+
+.setio-path-line {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: drawPath 8s ease-in-out infinite alternate;
+}
+
+@keyframes drawPath {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.setio-status-container {
+  position: absolute;
+  bottom: 48px;
+  left: 48px;
+  display: flex;
+  gap: 40px;
+}
+
+.setio-status-item {
+  border-left: 1px solid var(--line-light);
+  padding-left: 16px;
+}
+
+.setio-status-val {
+  font-family: var(--font-display);
+  font-size: 14px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.setio-status-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
