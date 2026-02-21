@@ -38,14 +38,28 @@ export default function Navbar() {
     router.refresh();
   };
 
-  if (pathname === "/" || pathname === "/auth/login" || pathname === "/auth/signup" || pathname === "/auth/forgot-password" || pathname === "/explore" || pathname === "/discover" || pathname === "/community") return null;
+  if (
+    pathname === "/" ||
+    pathname === "/auth/login" ||
+    pathname === "/auth/signup" ||
+    pathname === "/auth/confirm-email" ||
+    pathname === "/auth/forgot-password" ||
+    pathname === "/explore" ||
+    pathname === "/discover" ||
+    pathname === "/community" ||
+    pathname.startsWith("/explore/")
+  )
+    return null;
 
   return (
     <nav className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2 font-bold text-xl text-green-700">
+            <Link
+              href="/"
+              className="flex items-center gap-2 font-bold text-xl text-green-700"
+            >
               <Bike className="h-6 w-6" />
               CycleRoute
             </Link>

@@ -45,14 +45,14 @@ export default function SetioNavbar({ transparent = false }: SetioNavbarProps) {
   return (
     <header className="setio-header" style={headerStyle}>
       <Link href="/" className="setio-brand-logo">
-        SETIO®VELO
+        PEDAL®PLANNER
       </Link>
       <nav className="setio-nav-links">
         <Link
           href="/explore"
           className="setio-nav-link"
           style={
-            pathname === "/explore"
+            pathname === "/explore" || pathname.startsWith("/explore/")
               ? {
                   borderBottom: "2px solid var(--text-main)",
                   paddingBottom: "4px",
