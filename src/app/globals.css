@@ -82,12 +82,12 @@
   --sidebar-ring: oklch(0.708 0 0);
 
   /* Setio Velo Design Variables */
-  --bg-color: #F5F5F5;
-  --text-main: #1A1A1A;
+  --bg-color: #f5f5f5;
+  --text-main: #1a1a1a;
   --text-muted: #666666;
-  --line-color: #1A1A1A;
-  --line-light: #CCCCCC;
-  --accent: #1A1A1A;
+  --line-color: #1a1a1a;
+  --line-light: #cccccc;
+  --accent: #1a1a1a;
 
   --font-display: var(--font-space-grotesk), sans-serif;
   --font-mono-setio: var(--font-space-mono), monospace;
@@ -198,7 +198,7 @@
 .setio-right-panel {
   flex: 1;
   position: relative;
-  background-color: #F0F0F0;
+  background-color: #f0f0f0;
   overflow: hidden;
   border-left: 1px solid var(--line-light);
 }
@@ -210,7 +210,10 @@
     radial-gradient(var(--line-light) 1px, transparent 1px),
     linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px, 80px 80px, 80px 80px;
+  background-size:
+    40px 40px,
+    80px 80px,
+    80px 80px;
 }
 
 .setio-hero-label {
@@ -227,7 +230,7 @@
   font-family: var(--font-display);
   font-size: clamp(40px, 5vw, 72px);
   font-weight: 400;
-  line-height: 1.0;
+  line-height: 1;
   letter-spacing: -0.03em;
   margin-bottom: 40px;
   text-transform: uppercase;
@@ -420,7 +423,7 @@
 
 .setio-divider::before,
 .setio-divider::after {
-  content: '';
+  content: "";
   flex: 1;
   border-bottom: 1px solid var(--line-light);
 }
@@ -500,7 +503,7 @@
 }
 
 .setio-checkbox-container input:checked::after {
-  content: '✓';
+  content: "✓";
   color: white;
   font-size: 10px;
   position: absolute;
@@ -805,7 +808,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16/9;
-  background: #E0E0E0;
+  background: #e0e0e0;
   margin-bottom: 16px;
   overflow: hidden;
   border: 1px solid var(--line-light);
@@ -933,8 +936,13 @@
 }
 
 @keyframes setio-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.2; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
 }
 
 .setio-community-heading {
@@ -961,6 +969,268 @@
 }
 
 @keyframes setio-grid-drift {
-  from { background-position: 0 0; }
-  to { background-position: 400px 400px; }
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 400px 400px;
+  }
+}
+
+/* Setio Velo Route Detail Page Styles */
+.setio-route-detail-layout {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-mono-setio);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.setio-route-detail-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  grid-template-rows: 1fr 240px;
+  height: 100vh;
+  padding-top: 80px;
+}
+
+.setio-route-sidebar {
+  grid-row: 1 / 3;
+  border-right: 1px solid var(--line-light);
+  padding: 40px;
+  overflow-y: auto;
+  background: var(--bg-color);
+}
+
+.setio-route-meta-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.setio-route-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.setio-route-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.setio-route-stat-item {
+  border-left: 1px solid var(--line-light);
+  padding-left: 12px;
+}
+
+.setio-route-stat-value {
+  font-family: var(--font-display);
+  font-size: 18px;
+  display: block;
+}
+
+.setio-route-stat-unit {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.setio-route-section-divider {
+  height: 1px;
+  background: var(--line-light);
+  margin: 32px 0;
+}
+
+.setio-route-weather-card {
+  background: #ebebeb;
+  padding: 20px;
+  margin-bottom: 32px;
+}
+
+.setio-route-weather-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.setio-route-segment-tag {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--line-light);
+  font-size: 9px;
+  margin-right: 4px;
+  margin-bottom: 4px;
+  font-family: var(--font-mono-setio);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.setio-route-review-item {
+  margin-bottom: 24px;
+}
+
+.setio-route-review-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.setio-route-review-text {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.setio-route-map-viewport {
+  position: relative;
+  background: #f0f0f0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.setio-route-map-controls {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+}
+
+.setio-route-control-btn {
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 1px solid var(--line-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: var(--font-mono-setio);
+  font-size: 16px;
+  color: var(--text-main);
+  transition: background 0.2s ease;
+}
+
+.setio-route-control-btn:hover {
+  background: var(--text-main);
+  color: var(--bg-color);
+}
+
+.setio-route-elevation-panel {
+  grid-column: 2;
+  border-top: 1px solid var(--line-light);
+  padding: 24px 48px;
+  background: var(--bg-color);
+  position: relative;
+}
+
+.setio-route-elevation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 0;
+}
+
+.setio-route-elevation-chart {
+  width: 100%;
+  height: 120px;
+  position: relative;
+  margin-top: 20px;
+}
+
+.setio-route-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #ff3b30;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.setio-route-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: var(--bg-color);
+  font-family: var(--font-mono-setio);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+}
+
+.setio-route-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: var(--bg-color);
+  font-family: var(--font-mono-setio);
+  text-align: center;
+  gap: 16px;
+}
+
+.setio-route-actions-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.setio-map-toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  z-index: 10000;
+  pointer-events: all;
+}
+
+.setio-map-toggle-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--line-light);
+  font-family: var(--font-mono-setio);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  background: white;
+  color: var(--text-main);
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+  margin-left: -1px;
+}
+
+.setio-map-toggle-btn:first-child {
+  margin-left: 0;
+}
+
+.setio-map-toggle-btn:hover {
+  background: var(--text-main);
+  color: white;
+}
+
+.setio-map-toggle-btn.active {
+  background: var(--text-main);
+  color: white;
 }

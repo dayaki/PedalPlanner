@@ -100,7 +100,22 @@ interface RouteMapProps {
   interactive?: boolean;
   className?: string;
   id?: string;
+  tileLayer?: "default" | "toner-lite";
+  showOnlyEndpoints?: boolean;
 }
+
+const TILE_LAYERS = {
+  default: {
+    url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  },
+  "toner-lite": {
+    url: "https://tiles.stadiamaps.com/tiles/stamen_toner_lite/{z}/{x}/{y}{r}.png",
+    attribution:
+      '&copy; <a href="https://stadiamaps.com/">Stadia Maps</a> &copy; <a href="https://stamen.com/">Stamen Design</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  },
+};
 
 export default function RouteMap({
   waypoints,
@@ -110,6 +125,8 @@ export default function RouteMap({
   interactive = true,
   className = "h-[600px] w-full",
   id,
+  tileLayer = "default",
+  showOnlyEndpoints = false,
 }: RouteMapProps) {
   const mapRef = useRef<L.Map | null>(null);
 
@@ -129,19 +146,24 @@ export default function RouteMap({
       : [6.5244, 3.3792]; // Lagos, Nigeria as default
 
   return (
-    <div id={id} className={className}>
+    <div
+      id={id}
+      className={className}
+      style={{ height: "100%", width: "100%" }}
+    >
       <MapContainer
         center={center}
         zoom={13}
-        className="h-full w-full rounded-lg"
+        className="h-full w-full"
+        style={{ height: "100%", width: "100%" }}
         ref={mapRef}
         zoomControl={interactive}
         dragging={interactive}
         scrollWheelZoom={interactive}
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution={TILE_LAYERS[tileLayer].attribution}
+          url={TILE_LAYERS[tileLayer].url}
         />
 
         {onMapClick && <MapClickHandler onMapClick={onMapClick} />}
@@ -161,25 +183,31 @@ export default function RouteMap({
           />
         )}
 
-        {waypoints.map((wp, i) => (
-          <Marker
-            key={i}
-            position={[wp.lat, wp.lng]}
-            icon={getIcon(i)}
-            draggable={interactive && !!onWaypointDrag}
-            eventHandlers={
-              onWaypointDrag
-                ? {
-                    dragend: (e) => {
-                      const marker = e.target;
-                      const pos = marker.getLatLng();
-                      onWaypointDrag(i, { lat: pos.lat, lng: pos.lng });
-                    },
-                  }
-                : undefined
-            }
-          />
-        ))}
+        {waypoints
+          .map((wp, i) => ({ wp, i }))
+          .filter(
+            ({ i }) =>
+              !showOnlyEndpoints || i === 0 || i === waypoints.length - 1,
+          )
+          .map(({ wp, i }) => (
+            <Marker
+              key={i}
+              position={[wp.lat, wp.lng]}
+              icon={getIcon(i)}
+              draggable={interactive && !!onWaypointDrag}
+              eventHandlers={
+                onWaypointDrag
+                  ? {
+                      dragend: (e) => {
+                        const marker = e.target;
+                        const pos = marker.getLatLng();
+                        onWaypointDrag(i, { lat: pos.lat, lng: pos.lng });
+                      },
+                    }
+                  : undefined
+              }
+            />
+          ))}
       </MapContainer>
     </div>
   );

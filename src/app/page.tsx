@@ -1,6 +1,6 @@
 "use client";
 
-import Link from 'next/link';
+import Link from "next/link";
 import SetioNavbar from "@/components/layout/SetioNavbar";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -34,8 +34,10 @@ export default function Home() {
 
       <div className="setio-split-layout">
         <section className="setio-left-panel">
-          <span className="setio-hero-label">Route Planner V1.0</span>
-          <h1 className="setio-hero-title">Discover the world’s most iconic cycling routes.</h1>
+          <span className="setio-hero-label">Pedal Planner V1.0</span>
+          <h1 className="setio-hero-title">
+            Discover the world’s most iconic cycling routes.
+          </h1>
           <div className="setio-hero-actions">
             {user ? (
               <Link href="/dashboard" className="setio-btn setio-btn-primary">
@@ -66,22 +68,51 @@ export default function Home() {
         <section className="setio-right-panel">
           <div className="setio-map-grid-bg"></div>
 
-          <div className="setio-map-overlay-labels">
+          {/* <div className="setio-map-overlay-labels">
             <span className="setio-stat-label">Live Telemetry</span>
-            <div className="setio-stat-val" style={{ fontSize: "14px" }}>Active Simulation</div>
-          </div>
+            <div className="setio-stat-val" style={{ fontSize: "14px" }}>
+              Active Simulation
+            </div>
+          </div> */}
 
           <svg className="setio-route-svg" viewBox="0 0 500 800">
-            <path className="setio-animated-path" d="M100,700 C150,600 50,500 200,400 S400,300 350,150" stroke="#1A1A1A" strokeWidth="2" fill="none"></path>
-            <path d="M100,700 C150,600 50,500 200,400 S400,300 350,150" stroke="#CCCCCC" strokeWidth="0.5" fill="none"></path>
+            <path
+              className="setio-animated-path"
+              d="M100,700 C150,600 50,500 200,400 S400,300 350,150"
+              stroke="#1A1A1A"
+              strokeWidth="2"
+              fill="none"
+            ></path>
+            <path
+              d="M100,700 C150,600 50,500 200,400 S400,300 350,150"
+              stroke="#CCCCCC"
+              strokeWidth="0.5"
+              fill="none"
+            ></path>
 
             <circle cx="100" cy="700" r="4" fill="#1A1A1A"></circle>
-            <circle className="setio-pulse-node" cx="350" cy="150" r="4" fill="none" stroke="#1A1A1A" strokeWidth="1"></circle>
+            <circle
+              className="setio-pulse-node"
+              cx="350"
+              cy="150"
+              r="4"
+              fill="none"
+              stroke="#1A1A1A"
+              strokeWidth="1"
+            ></circle>
             <circle cx="350" cy="150" r="4" fill="#1A1A1A"></circle>
           </svg>
 
           <div style={{ position: "absolute", bottom: "48px", right: "48px" }}>
-            <div className="setio-stat-group" style={{ textAlign: "right", borderLeft: 0, borderRight: "1px solid var(--line-light)", paddingRight: "16px" }}>
+            <div
+              className="setio-stat-group"
+              style={{
+                textAlign: "right",
+                borderLeft: 0,
+                borderRight: "1px solid var(--line-light)",
+                paddingRight: "16px",
+              }}
+            >
               <span className="setio-stat-val">Live</span>
               <span className="setio-stat-label">Elevation Data</span>
             </div>
