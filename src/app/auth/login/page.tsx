@@ -39,14 +39,31 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="setio-landing" style={{ width: "100vw", height: "100vh", borderRadius: 0 }}>
+    <div
+      className="setio-landing"
+      style={{ width: "100vw", height: "100vh", borderRadius: 0 }}
+    >
       <header className="setio-header">
-        <Link href="/" className="setio-brand-logo">SETIO®VELO</Link>
+        <Link href="/" className="setio-brand-logo">
+          SETIO®VELO
+        </Link>
         <nav className="setio-nav-links">
-          <Link href="/explore" className="setio-nav-link">Discover</Link>
-          <Link href="#" className="setio-nav-link">Analysis</Link>
-          <Link href="#" className="setio-nav-link">Community</Link>
-          <Link href="/auth/login" className="setio-nav-link" style={{ color: "var(--text-main)" }}>Login</Link>
+          <Link href="/explore" className="setio-nav-link">
+            Discover
+          </Link>
+          <Link href="#" className="setio-nav-link">
+            Analysis
+          </Link>
+          <Link href="#" className="setio-nav-link">
+            Community
+          </Link>
+          <Link
+            href="/auth/login"
+            className="setio-nav-link"
+            style={{ color: "var(--text-main)" }}
+          >
+            Login
+          </Link>
         </nav>
       </header>
 
@@ -54,11 +71,26 @@ export default function LoginPage() {
         <section className="setio-left-panel" style={{ padding: "0 48px" }}>
           <div className="setio-form-container">
             <span className="setio-hero-label">Authentication V2.4</span>
-            <h1 className="setio-hero-title" style={{ fontSize: "48px", lineHeight: 1.1 }}>Welcome Back to the Peloton.</h1>
+            <h1
+              className="setio-hero-title"
+              style={{ fontSize: "48px", lineHeight: 1.1 }}
+            >
+              Welcome Back to the Peloton.
+            </h1>
 
             <form onSubmit={handleSubmit}>
               {error && (
-                <div style={{ backgroundColor: "#FEE2E2", color: "#B91C1C", padding: "12px", borderRadius: "6px", fontSize: "12px", marginBottom: "24px", fontFamily: "var(--font-mono-setio)" }}>
+                <div
+                  style={{
+                    backgroundColor: "#FEE2E2",
+                    color: "#B91C1C",
+                    padding: "12px",
+                    borderRadius: "6px",
+                    fontSize: "12px",
+                    marginBottom: "24px",
+                    fontFamily: "var(--font-mono-setio)",
+                  }}
+                >
                   {error}
                 </div>
               )}
@@ -91,19 +123,34 @@ export default function LoginPage() {
                 <label className="setio-checkbox-label">
                   <input type="checkbox" /> Remember me
                 </label>
-                <Link href="/auth/forgot-password" className="setio-forgot-link">Forgot Password?</Link>
+                <Link
+                  href="/auth/forgot-password"
+                  className="setio-forgot-link"
+                >
+                  Forgot Password?
+                </Link>
               </div>
 
-              <button type="submit" className="setio-btn setio-btn-primary" disabled={loading} style={{ width: "100%", marginBottom: "16px", display: "flex", justifyContent: "center", alignItems: "center", gap: "8px" }}>
+              <button
+                type="submit"
+                className="setio-btn setio-btn-primary"
+                disabled={loading}
+                style={{
+                  width: "100%",
+                  marginBottom: "16px",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: "8px",
+                }}
+              >
                 {loading && <Loader2 className="h-4 w-4 animate-spin" />}
                 Authorize Access
               </button>
 
-              <div className="setio-divider">Or Sync Via</div>
-
-              <div className="setio-social-grid">
-                <button type="button" className="setio-btn setio-btn-social" style={{ marginBottom: 0 }}>Strava</button>
-                <button type="button" className="setio-btn setio-btn-social" style={{ marginBottom: 0 }}>Garmin</button>
+              <div className="login-footer">
+                Don&apos;t have a profile?{" "}
+                <Link href="/auth/signup">Create Account</Link>
               </div>
             </form>
           </div>
@@ -120,20 +167,54 @@ export default function LoginPage() {
           </div>
         </section>
 
-        <section className="setio-right-panel" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <section
+          className="setio-right-panel"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
           <div className="setio-map-grid-bg"></div>
 
-          <div className="setio-telemetry-node" style={{ top: "20%", left: "30%" }}>[ 45.4215° N, 75.6972° W ]</div>
-          <div className="setio-telemetry-node" style={{ bottom: "15%", right: "25%" }}>ENCRYPT_KEY: AES-256</div>
+          <div
+            className="setio-telemetry-node"
+            style={{ top: "20%", left: "30%" }}
+          >
+            [ 45.4215° N, 75.6972° W ]
+          </div>
+          <div
+            className="setio-telemetry-node"
+            style={{ bottom: "15%", right: "25%" }}
+          >
+            ENCRYPT_KEY: AES-256
+          </div>
 
-          <svg className="setio-route-svg" style={{ opacity: 0.3 }} viewBox="0 0 500 800">
-            <path d="M100,700 C150,600 50,500 200,400 S400,300 350,150" stroke="#1A1A1A" strokeWidth="0.5" fill="none"></path>
+          <svg
+            className="setio-route-svg"
+            style={{ opacity: 0.3 }}
+            viewBox="0 0 500 800"
+          >
+            <path
+              d="M100,700 C150,600 50,500 200,400 S400,300 350,150"
+              stroke="#1A1A1A"
+              strokeWidth="0.5"
+              fill="none"
+            ></path>
             <circle cx="200" cy="400" r="2" fill="#1A1A1A"></circle>
             <circle cx="350" cy="150" r="2" fill="#1A1A1A"></circle>
           </svg>
 
           <div style={{ position: "absolute", bottom: "48px", right: "48px" }}>
-            <div className="setio-stat-group" style={{ textAlign: "right", borderLeft: 0, borderRight: "1px solid var(--line-light)", paddingRight: "16px" }}>
+            <div
+              className="setio-stat-group"
+              style={{
+                textAlign: "right",
+                borderLeft: 0,
+                borderRight: "1px solid var(--line-light)",
+                paddingRight: "16px",
+              }}
+            >
               <span className="setio-stat-val">Global</span>
               <span className="setio-stat-label">Network Nodes</span>
             </div>

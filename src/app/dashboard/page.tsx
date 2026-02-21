@@ -97,7 +97,7 @@ function DashboardContent() {
           <p className="text-sm text-gray-400 mt-1 mb-6">
             Start planning your first cycling route!
           </p>
-          <Link href="/map">
+          <Link href="/welcome">
             <Button className="bg-green-700 hover:bg-green-800">
               <Plus className="h-4 w-4 mr-1.5" />
               Plan a Route

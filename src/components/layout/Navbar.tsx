@@ -44,6 +44,7 @@ export default function Navbar() {
     pathname === "/auth/signup" ||
     pathname === "/auth/confirm-email" ||
     pathname === "/auth/forgot-password" ||
+    pathname === "/welcome" ||
     pathname === "/explore" ||
     pathname === "/discover" ||
     pathname === "/community" ||

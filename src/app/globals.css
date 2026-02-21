@@ -334,7 +334,7 @@
 
 .setio-map-overlay-labels {
   position: absolute;
-  top: 48px;
+  top: 88px;
   right: 48px;
   text-align: right;
   pointer-events: none;
@@ -1233,4 +1233,21 @@
 .setio-map-toggle-btn.active {
   background: var(--text-main);
   color: white;
+}
+
+.login-footer {
+  margin-top: 40px;
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  justify-self: center;
+}
+
+.login-footer a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 700;
+  /* margin-left: 8px; */
+  text-align: center;
 }
