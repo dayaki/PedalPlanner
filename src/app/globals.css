@@ -90,6 +90,7 @@
   --accent: #1a1a1a;
 
   --font-display: var(--font-space-grotesk), sans-serif;
+  --font-setio: var(--font-space-grotesk), sans-serif;
   --font-mono-setio: var(--font-space-mono), monospace;
 }
 

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { CycleRoute } from "@/types/route";
 import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const SECTION_LABEL_CLASS =
   "mb-6 block text-[10px] uppercase tracking-[0.3em] text-[var(--text-muted)]";
@@ -44,7 +45,9 @@ function parseDurationHours(input: string | null) {
 
 function formatActivityDate(iso: string) {
   const date = new Date(iso);
-  const month = date.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+  const month = date
+    .toLocaleDateString("en-US", { month: "short" })
+    .toUpperCase();
   const day = String(date.getDate()).padStart(2, "0");
   return `${month} ${day}`;
 }
@@ -78,7 +81,9 @@ function routePath(route: CycleRoute) {
   const latRange = maxLat - minLat || 1;
   const lngRange = maxLng - minLng || 1;
 
-  const sampled = points.filter((_, i) => i % Math.max(1, Math.floor(points.length / 20)) === 0);
+  const sampled = points.filter(
+    (_, i) => i % Math.max(1, Math.floor(points.length / 20)) === 0,
+  );
 
   return sampled
     .map(([lat, lng], i) => {
@@ -91,24 +96,33 @@ function routePath(route: CycleRoute) {
 
 function DashboardHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-[100] flex items-center justify-between border-b border-[var(--line-light)] bg-[var(--bg-color)] px-4 py-4 md:px-12 md:py-6">
+    <header className="fixed inset-x-0 top-0 z-100 flex items-center justify-between border-b border-(--line-light) bg-(--bg-color) px-4 py-4 md:px-12 md:py-6">
       <div className="text-lg font-medium tracking-[-0.02em] [font-family:var(--font-space-grotesk)] md:text-2xl">
-        SETIO®VELO
+        PEDAL®PLANNER
       </div>
       <nav className="flex gap-3 md:gap-8">
-        <Link href="/discover" className="text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--text-main)] md:text-[11px]">
+        <Link
+          href="/discover"
+          className="text-[10px] font-bold uppercase tracking-widest text-(--text-main) md:text-[11px]"
+        >
           Discover
         </Link>
         <Link
           href="/dashboard"
-          className="border-b-2 border-[var(--text-main)] pb-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--text-main)] md:text-[11px]"
+          className="border-b-2 border-(--text-main) pb-1 text-[10px] font-bold uppercase tracking-widest text-(--text-main) md:text-[11px]"
         >
           Dashboard
         </Link>
-        <Link href="#" className="text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--text-main)] md:text-[11px]">
+        <Link
+          href="#"
+          className="text-[10px] font-bold uppercase tracking-widest text-(--text-main) md:text-[11px]"
+        >
           Analysis
         </Link>
-        <Link href="/community" className="text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--text-main)] md:text-[11px]">
+        <Link
+          href="/community"
+          className="text-[10px] font-bold uppercase tracking-widest text-(--text-main) md:text-[11px]"
+        >
           Community
         </Link>
       </nav>
@@ -122,6 +136,7 @@ export default function DashboardPage() {
   const [displayName, setDisplayName] = useState("Erik Sørensen");
   const [location, setLocation] = useState("Oslo, Norway");
   const supabase = createClient();
+  const router = useRouter();
 
   useEffect(() => {
     const load = async () => {
@@ -142,7 +157,9 @@ export default function DashboardPage() {
       const city = user.user_metadata?.city as string | undefined;
       const country = user.user_metadata?.country as string | undefined;
       const resolvedLocation =
-        city && country ? `${city}, ${country}` : city || country || "Oslo, Norway";
+        city && country
+          ? `${city}, ${country}`
+          : city || country || "Oslo, Norway";
 
       setDisplayName(rawName);
       setLocation(resolvedLocation);
@@ -169,8 +186,14 @@ export default function DashboardPage() {
   }, [routes]);
 
   const metrics = useMemo(() => {
-    const totalKm = recentThirtyDays.reduce((sum, route) => sum + (route.distance_km ?? 0), 0);
-    const totalElev = recentThirtyDays.reduce((sum, route) => sum + (route.elevation_gain ?? 0), 0);
+    const totalKm = recentThirtyDays.reduce(
+      (sum, route) => sum + (route.distance_km ?? 0),
+      0,
+    );
+    const totalElev = recentThirtyDays.reduce(
+      (sum, route) => sum + (route.elevation_gain ?? 0),
+      0,
+    );
     const totalHours = recentThirtyDays.reduce(
       (sum, route) => sum + parseDurationHours(route.estimated_time),
       0,
@@ -184,6 +207,11 @@ export default function DashboardPage() {
       segments: recentThirtyDays.length,
     };
   }, [recentThirtyDays]);
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    router.push("/auth/login");
+  };
 
   const activity = routes.slice(0, 3);
   const savedRoutes = routes.slice(0, 3);
@@ -206,12 +234,14 @@ export default function DashboardPage() {
           <div className="mb-12">
             <span className={SECTION_LABEL_CLASS}>Athlete Profile</span>
             <h2 className="mb-2 text-[32px] uppercase [font-family:var(--font-space-grotesk)]">
-              {isEmptyDashboard ? "New" : name.first}
+              {name.first}
               <br />
-              {isEmptyDashboard ? "Athlete" : name.second}
+              {name.second}
             </h2>
             <div className="mt-4 border-l border-[var(--line-light)] pl-4">
-              <span className={`text-sm ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}>
+              <span
+                className={`text-sm ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}
+              >
                 {isEmptyDashboard ? "— — —" : "CAT 2 Specialist"}
               </span>
               <span className="block text-[11px] text-[var(--text-muted)]">
@@ -225,21 +255,45 @@ export default function DashboardPage() {
             <div className="mt-4 grid grid-cols-3 gap-3">
               {isEmptyDashboard ? (
                 <>
-                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">○</div>
-                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">○</div>
-                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">○</div>
-                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">○</div>
-                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">○</div>
-                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">○</div>
+                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">
+                    ○
+                  </div>
+                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">
+                    ○
+                  </div>
+                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">
+                    ○
+                  </div>
+                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">
+                    ○
+                  </div>
+                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">
+                    ○
+                  </div>
+                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">
+                    ○
+                  </div>
                 </>
               ) : (
                 <>
-                  <div className="flex aspect-square items-center justify-center border border-[var(--line-light)] text-xs">▲</div>
-                  <div className="flex aspect-square items-center justify-center border border-[var(--line-light)] text-xs">100</div>
-                  <div className="flex aspect-square items-center justify-center border border-[var(--line-light)] text-xs">⚡</div>
-                  <div className="flex aspect-square items-center justify-center border border-[var(--line-light)] text-xs opacity-20">○</div>
-                  <div className="flex aspect-square items-center justify-center border border-[var(--line-light)] text-xs opacity-20">○</div>
-                  <div className="flex aspect-square items-center justify-center border border-[var(--line-light)] text-xs opacity-20">○</div>
+                  <div className="flex aspect-square items-center justify-center border border-(--line-light) text-xs">
+                    ▲
+                  </div>
+                  <div className="flex aspect-square items-center justify-center border border-(--line-light) text-xs">
+                    100
+                  </div>
+                  <div className="flex aspect-square items-center justify-center border border-(--line-light) text-xs">
+                    ⚡
+                  </div>
+                  <div className="flex aspect-square items-center justify-center border border-(--line-light) text-xs opacity-20">
+                    ○
+                  </div>
+                  <div className="flex aspect-square items-center justify-center border border-(--line-light) text-xs opacity-20">
+                    ○
+                  </div>
+                  <div className="flex aspect-square items-center justify-center border border-(--line-light) text-xs opacity-20">
+                    ○
+                  </div>
                 </>
               )}
             </div>
@@ -249,51 +303,88 @@ export default function DashboardPage() {
             <span className={SECTION_LABEL_CLASS}>Toolbox</span>
             <Link
               href="/map"
-              className="flex justify-between border border-[var(--text-main)] bg-[var(--text-main)] px-6 py-4 text-left text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--bg-color)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              className="flex justify-between border border-(--text-main) bg-[#1A1A1A] px-6 py-4 text-left text-[10px] font-bold uppercase tracking-widest text-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
             >
               Create New Route <span>+</span>
             </Link>
             <button
               type="button"
-              className="flex justify-between border border-[var(--text-main)] bg-transparent px-6 py-4 text-left text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--text-main)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[var(--text-main)] hover:text-[var(--bg-color)]"
+              className="flex justify-between border border-(--text-main) bg-transparent px-6 py-4 text-left text-[10px] font-bold uppercase tracking-[0.1em] text-(--text-main) transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[var(--text-main)] hover:text-[var(--bg-color)]"
             >
               Upload GPX <span>↑</span>
             </button>
             <button
               type="button"
+              onClick={() => signOut()}
               className="flex justify-between border border-[var(--text-main)] bg-transparent px-6 py-4 text-left text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--text-main)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[var(--text-main)] hover:text-[var(--bg-color)]"
             >
-              Sync Device <span>↻</span>
+              Logout <span>↻</span>
             </button>
           </div>
         </aside>
 
         <section className="overflow-y-auto bg-[#FBFBFB] p-6 [background-image:radial-gradient(var(--line-light)_0.5px,transparent_0.5px)] [background-size:20px_20px] md:p-12">
-          <span className={SECTION_LABEL_CLASS}>Performance Metrics // 30 Days</span>
+          <span className={SECTION_LABEL_CLASS}>
+            Performance Metrics // 30 Days
+          </span>
           <div className="mb-16 grid grid-cols-2 gap-6">
-            <div className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-[var(--line-light)]" : "border-l border-[var(--text-main)]"}`}>
-              <div className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-[var(--line-light)]" : ""}`}>
+            <div
+              className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-[var(--line-light)]" : "border-l border-[var(--text-main)]"}`}
+            >
+              <div
+                className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-[var(--line-light)]" : ""}`}
+              >
                 {isEmptyDashboard ? "0" : metrics.totalKm.toFixed(1)}
               </div>
-              <div className={`text-[11px] ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}>Kilometers Traveled</div>
-            </div>
-            <div className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-[var(--line-light)]" : "border-l border-[var(--text-main)]"}`}>
-              <div className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-[var(--line-light)]" : ""}`}>
-                {isEmptyDashboard ? "0" : Math.round(metrics.totalElev).toLocaleString("en-US")}
+              <div
+                className={`text-[11px] ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}
+              >
+                Kilometers Traveled
               </div>
-              <div className={`text-[11px] ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}>Elevation Gain (m)</div>
             </div>
-            <div className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-[var(--line-light)]" : "border-l border-[var(--text-main)]"}`}>
-              <div className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-[var(--line-light)]" : ""}`}>
+            <div
+              className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-[var(--line-light)]" : "border-l border-[var(--text-main)]"}`}
+            >
+              <div
+                className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-[var(--line-light)]" : ""}`}
+              >
+                {isEmptyDashboard
+                  ? "0"
+                  : Math.round(metrics.totalElev).toLocaleString("en-US")}
+              </div>
+              <div
+                className={`text-[11px] ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}
+              >
+                Elevation Gain (m)
+              </div>
+            </div>
+            <div
+              className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-[var(--line-light)]" : "border-l border-[var(--text-main)]"}`}
+            >
+              <div
+                className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-[var(--line-light)]" : ""}`}
+              >
                 {isEmptyDashboard ? "—" : metrics.avgSpeed.toFixed(1)}
               </div>
-              <div className={`text-[11px] ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}>Avg. Speed (km/h)</div>
+              <div
+                className={`text-[11px] ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}
+              >
+                Avg. Speed (km/h)
+              </div>
             </div>
-            <div className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-[var(--line-light)]" : "border-l border-[var(--text-main)]"}`}>
-              <div className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-[var(--line-light)]" : ""}`}>
+            <div
+              className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-[var(--line-light)]" : "border-l border-[var(--text-main)]"}`}
+            >
+              <div
+                className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-[var(--line-light)]" : ""}`}
+              >
                 {isEmptyDashboard ? "0" : metrics.segments}
               </div>
-              <div className={`text-[11px] ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}>Segments Conquered</div>
+              <div
+                className={`text-[11px] ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}
+              >
+                Segments Conquered
+              </div>
             </div>
           </div>
           {isEmptyDashboard && (
@@ -325,21 +416,28 @@ export default function DashboardPage() {
                 </h4>
                 <Link
                   href="/map"
-                  className="mx-auto flex justify-between border border-[var(--text-main)] bg-[var(--text-main)] px-6 py-4 text-left text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--bg-color)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  className="mx-auto flex justify-between border border-[var(--text-main)] bg-[#1A1A1A] px-6 py-4 text-left text-[10px] font-bold uppercase tracking-[0.1em] text-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 >
                   Upload your first ride
                 </Link>
               </div>
             ) : (
               activity.map((route) => (
-                <div key={route.id} className="flex gap-6 border-b border-black/5 pb-6">
+                <div
+                  key={route.id}
+                  className="flex gap-6 border-b border-black/5 pb-6"
+                >
                   <div className="w-[60px] shrink-0 text-[10px] text-[var(--text-muted)]">
                     {formatActivityDate(route.created_at)}
                   </div>
                   <div>
-                    <h4 className="mb-1 text-base uppercase [font-family:var(--font-space-grotesk)]">{route.name}</h4>
+                    <h4 className="mb-1 text-base uppercase [font-family:var(--font-space-grotesk)]">
+                      {route.name}
+                    </h4>
                     <p className="text-[11px] text-[var(--text-muted)]">
-                      {(route.distance_km ?? 0).toFixed(1)}km • {Math.round(route.elevation_gain ?? 0)}m Climb • {route.estimated_time ?? "00:00:00"}
+                      {(route.distance_km ?? 0).toFixed(1)}km •{" "}
+                      {Math.round(route.elevation_gain ?? 0)}m Climb •{" "}
+                      {route.estimated_time ?? "00:00:00"}
                     </p>
                   </div>
                 </div>
@@ -394,14 +492,29 @@ export default function DashboardPage() {
                 className="mb-8 block cursor-pointer"
               >
                 <div className="relative mb-3 h-[120px] w-full overflow-hidden border border-[var(--line-light)] bg-[#EAEAEA]">
-                  <svg className="absolute inset-0 opacity-30" viewBox="0 0 100 50" aria-hidden="true">
-                    <path d={routePath(route)} stroke="#1A1A1A" fill="none" strokeWidth="1" />
+                  <svg
+                    className="absolute inset-0 opacity-30"
+                    viewBox="0 0 100 50"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d={routePath(route)}
+                      stroke="#1A1A1A"
+                      fill="none"
+                      strokeWidth="1"
+                    />
                   </svg>
                 </div>
                 <div>
-                  <h5 className="text-sm uppercase [font-family:var(--font-space-grotesk)]">{route.name}</h5>
+                  <h5 className="text-sm uppercase [font-family:var(--font-space-grotesk)]">
+                    {route.name}
+                  </h5>
                   <p className="mt-1 text-[9px] uppercase text-[var(--text-muted)]">
-                    {(route.distance_km ?? 0).toFixed(1)} km / {Math.round(route.elevation_gain ?? route.elevation_loss ?? 0)}m {route.elevation_gain ? "climb" : "drop"}
+                    {(route.distance_km ?? 0).toFixed(1)} km /{" "}
+                    {Math.round(
+                      route.elevation_gain ?? route.elevation_loss ?? 0,
+                    )}
+                    m {route.elevation_gain ? "climb" : "drop"}
                   </p>
                 </div>
               </Link>

@@ -36,7 +36,11 @@ export default function Home() {
         <section className="setio-left-panel">
           <span className="setio-hero-label">Pedal Planner V1.0</span>
           <h1 className="setio-hero-title">
-            Discover the world’s most iconic cycling routes.
+            {/* Discover routes.
+            <br /> Map yours.
+            <br /> Ride further. */}
+            {/* Discover new terrain without the guesswork. */}
+            Discover new cycling routes across Nigeria.
           </h1>
           <div className="setio-hero-actions">
             {user ? (
