@@ -14,7 +14,7 @@ export default function LoginPage() {
 
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirect = searchParams.get("redirect") || "/map";
+  const redirect = searchParams.get("redirect") || "/dashboard";
   const supabase = createClient();
 
   const handleSubmit = async (e: React.FormEvent) => {

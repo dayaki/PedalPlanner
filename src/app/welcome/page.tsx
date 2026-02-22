@@ -7,184 +7,64 @@ export default function WelcomePage() {
   const router = useRouter();
 
   return (
-    <div
-      className="setio-landing"
-      style={{
-        width: "100vw",
-        height: "100vh",
-        borderRadius: 0,
-        position: "relative",
-      }}
-    >
-      <header
-        className="setio-header"
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          padding: "40px 48px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          zIndex: 100,
-        }}
-      >
-        <Link href="/" className="setio-brand-logo" style={{ fontSize: "24px" }}>
+    <div className="setio-landing relative h-screen w-screen rounded-none">
+      <header className="setio-header absolute inset-x-0 top-0 z-[100] flex items-center justify-between px-12 py-10">
+        <Link href="/" className="setio-brand-logo text-2xl">
           SETIO®VELO
         </Link>
-        <nav className="setio-nav-links" style={{ gap: "32px" }}>
+        <nav className="setio-nav-links gap-8">
+          <Link href="/dashboard" className="setio-nav-link">
+            Dashboard
+          </Link>
           <Link href="/explore" className="setio-nav-link">
             Discover
           </Link>
-          <Link href="#" className="setio-nav-link">
-            Analysis
-          </Link>
-          <Link href="#" className="setio-nav-link">
+          <Link href="/community" className="setio-nav-link">
             Community
-          </Link>
-          <Link
-            href="/auth/login"
-            className="setio-nav-link"
-            style={{ opacity: 0.5 }}
-          >
-            Login
           </Link>
         </nav>
       </header>
 
       <div className="setio-split-layout">
-        <section
-          className="setio-left-panel"
-          style={{
-            flex: "0 0 520px",
-            padding: "0 60px",
-            backgroundColor: "var(--bg-color, #F5F5F5)",
-          }}
-        >
-          <span
-            className="setio-hero-label"
-            style={{ fontSize: "11px", marginBottom: "24px" }}
-          >
+        <section className="setio-left-panel relative basis-[520px] px-[60px] bg-(--bg-color)">
+          <span className="setio-hero-label mb-6 text-[11px]">
             Setup Assistant
           </span>
-          <h1
-            className="setio-hero-title"
-            style={{
-              fontSize: "56px",
-              marginBottom: "48px",
-              letterSpacing: "-0.02em",
-            }}
-          >
+          <h1 className="setio-hero-title mb-12 text-[56px] tracking-[-0.02em]">
             Ready to map your next journey?
           </h1>
 
-          <div style={{ listStyle: "none", marginBottom: "48px" }}>
-            <div
-              style={{ marginBottom: "24px", display: "flex", gap: "16px" }}
-            >
-              <span
-                style={{
-                  fontSize: "11px",
-                  fontWeight: 700,
-                  color: "var(--text-muted, #666666)",
-                  width: "20px",
-                  fontFamily: "var(--font-mono-setio)",
-                }}
-              >
+          <div className="mb-12 list-none">
+            <div className="mb-6 flex gap-4">
+              <span className="w-5 text-[11px] font-bold text-(--text-muted) [font-family:var(--font-mono-setio)]">
                 01
               </span>
-              <div
-                style={{
-                  fontSize: "13px",
-                  lineHeight: 1.5,
-                  color: "var(--text-main, #1A1A1A)",
-                  fontFamily: "var(--font-mono-setio)",
-                }}
-              >
-                <strong
-                  style={{
-                    display: "block",
-                    textTransform: "uppercase",
-                    fontSize: "11px",
-                    letterSpacing: "0.05em",
-                    marginBottom: "4px",
-                  }}
-                >
+              <div className="text-[13px] leading-normal text-(--text-main) [font-family:var(--font-mono-setio)]">
+                <strong className="mb-1 block text-[11px] uppercase tracking-[0.05em]">
                   Select Terrain
                 </strong>
-                Browse through the global grid to find your target coordinates or
-                elevation profile.
+                Browse through the global grid to find your target coordinates
+                or elevation profile.
               </div>
             </div>
-            <div
-              style={{ marginBottom: "24px", display: "flex", gap: "16px" }}
-            >
-              <span
-                style={{
-                  fontSize: "11px",
-                  fontWeight: 700,
-                  color: "var(--text-muted, #666666)",
-                  width: "20px",
-                  fontFamily: "var(--font-mono-setio)",
-                }}
-              >
+            <div className="mb-6 flex gap-4">
+              <span className="w-5 text-[11px] font-bold text-(--text-muted) [font-family:var(--font-mono-setio)]">
                 02
               </span>
-              <div
-                style={{
-                  fontSize: "13px",
-                  lineHeight: 1.5,
-                  color: "var(--text-main, #1A1A1A)",
-                  fontFamily: "var(--font-mono-setio)",
-                }}
-              >
-                <strong
-                  style={{
-                    display: "block",
-                    textTransform: "uppercase",
-                    fontSize: "11px",
-                    letterSpacing: "0.05em",
-                    marginBottom: "4px",
-                  }}
-                >
+              <div className="text-[13px] leading-normal text-(--text-main) [font-family:var(--font-mono-setio)]">
+                <strong className="mb-1 block text-[11px] uppercase tracking-[0.05em]">
                   Define Waypoints
                 </strong>
                 Click anywhere on the simulation grid to drop start, mid, and
                 end points for your route.
               </div>
             </div>
-            <div
-              style={{ marginBottom: "24px", display: "flex", gap: "16px" }}
-            >
-              <span
-                style={{
-                  fontSize: "11px",
-                  fontWeight: 700,
-                  color: "var(--text-muted, #666666)",
-                  width: "20px",
-                  fontFamily: "var(--font-mono-setio)",
-                }}
-              >
+            <div className="mb-6 flex gap-4">
+              <span className="w-5 text-[11px] font-bold text-[var(--text-muted)] [font-family:var(--font-mono-setio)]">
                 03
               </span>
-              <div
-                style={{
-                  fontSize: "13px",
-                  lineHeight: 1.5,
-                  color: "var(--text-main, #1A1A1A)",
-                  fontFamily: "var(--font-mono-setio)",
-                }}
-              >
-                <strong
-                  style={{
-                    display: "block",
-                    textTransform: "uppercase",
-                    fontSize: "11px",
-                    letterSpacing: "0.05em",
-                    marginBottom: "4px",
-                  }}
-                >
+              <div className="text-[13px] leading-[1.5] text-[var(--text-main)] [font-family:var(--font-mono-setio)]">
+                <strong className="mb-1 block text-[11px] uppercase tracking-[0.05em]">
                   Sync Telemetry
                 </strong>
                 Connect your VELO® device to overlay real-world performance
@@ -195,364 +75,81 @@ export default function WelcomePage() {
 
           <button
             onClick={() => router.push("/map")}
-            style={{
-              background: "transparent",
-              border: "1px solid var(--text-main, #1A1A1A)",
-              color: "var(--text-main, #1A1A1A)",
-              padding: "16px 32px",
-              fontFamily: "var(--font-mono-setio)",
-              fontSize: "11px",
-              fontWeight: 700,
-              textTransform: "uppercase",
-              cursor: "pointer",
-              transition: "all 0.2s ease",
-              letterSpacing: "0.1em",
-              width: "fit-content",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background =
-                "var(--text-main, #1A1A1A)";
-              (e.currentTarget as HTMLButtonElement).style.color =
-                "var(--bg-color, #F5F5F5)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background =
-                "transparent";
-              (e.currentTarget as HTMLButtonElement).style.color =
-                "var(--text-main, #1A1A1A)";
-            }}
+            className="w-fit cursor-pointer border border-(--text-main) bg-transparent px-8 py-4 text-[11px] font-bold uppercase tracking-widest text-(--text-main) transition-all duration-200 ease-in-out [font-family:var(--font-mono-setio)] hover:bg-(--text-main) hover:text-(--bg-color)"
           >
             Create Your First Route
           </button>
 
-          <div
-            style={{
-              position: "absolute",
-              bottom: "48px",
-              left: "48px",
-              display: "flex",
-              gap: "40px",
-            }}
-          >
-            <div
-              style={{
-                borderLeft: "1px solid var(--line-light, #CCCCCC)",
-                paddingLeft: "16px",
-              }}
-            >
-              <span
-                style={{
-                  fontSize: "9px",
-                  color: "var(--text-muted, #666666)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.15em",
-                  display: "block",
-                  marginBottom: "4px",
-                  fontFamily: "var(--font-mono-setio)",
-                }}
-              >
+          <div className="absolute bottom-12 left-12 flex gap-10">
+            <div className="border-l border-(--line-light) pl-4">
+              <span className="mb-1 block text-[9px] uppercase tracking-[0.15em] text-(--text-muted) [font-family:var(--font-mono-setio)]">
                 Current View
               </span>
-              <span
-                style={{
-                  fontFamily: "var(--font-setio)",
-                  fontSize: "14px",
-                  textTransform: "uppercase",
-                }}
-              >
+              <span className="text-[14px] uppercase [font-family:var(--font-setio)]">
                 Global Grid
               </span>
             </div>
-            <div
-              style={{
-                borderLeft: "1px solid var(--line-light, #CCCCCC)",
-                paddingLeft: "16px",
-              }}
-            >
-              <span
-                style={{
-                  fontSize: "9px",
-                  color: "var(--text-muted, #666666)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.15em",
-                  display: "block",
-                  marginBottom: "4px",
-                  fontFamily: "var(--font-mono-setio)",
-                }}
-              >
+            <div className="border-l border-(--line-light) pl-4">
+              <span className="mb-1 block text-[9px] uppercase tracking-[0.15em] text-(--text-muted) [font-family:var(--font-mono-setio)]">
                 Coord System
               </span>
-              <span
-                style={{
-                  fontFamily: "var(--font-setio)",
-                  fontSize: "14px",
-                  textTransform: "uppercase",
-                }}
-              >
+              <span className="text-[14px] uppercase [font-family:var(--font-setio)]">
                 WGS 84
               </span>
             </div>
           </div>
         </section>
 
-        <section
-          className="setio-right-panel"
-          style={{
-            flex: 1,
-            position: "relative",
-            backgroundColor: "#F0F0F0",
-            overflow: "hidden",
-            borderLeft: "1px solid var(--line-light, #CCCCCC)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
+        <section className="setio-right-panel relative flex flex-1 items-center justify-center overflow-hidden border-l border-(--line-light) bg-[#F0F0F0]">
           <div className="setio-map-grid-bg"></div>
 
-          <div
-            style={{
-              position: "absolute",
-              width: "40px",
-              height: "40px",
-              pointerEvents: "none",
-              top: "40px",
-              left: "40px",
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                background: "var(--line-light, #CCCCCC)",
-                top: 0,
-                left: "50%",
-                width: "1px",
-                height: "100%",
-              }}
-            ></div>
-            <div
-              style={{
-                position: "absolute",
-                background: "var(--line-light, #CCCCCC)",
-                left: 0,
-                top: "50%",
-                height: "1px",
-                width: "100%",
-              }}
-            ></div>
+          <div className="pointer-events-none absolute left-10 top-10 h-10 w-10">
+            <div className="absolute left-1/2 top-0 h-full w-px bg-(--line-light)"></div>
+            <div className="absolute left-0 top-1/2 h-px w-full bg-(--line-light)"></div>
           </div>
-          <div
-            style={{
-              position: "absolute",
-              width: "40px",
-              height: "40px",
-              pointerEvents: "none",
-              top: "40px",
-              right: "40px",
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                background: "var(--line-light, #CCCCCC)",
-                top: 0,
-                left: "50%",
-                width: "1px",
-                height: "100%",
-              }}
-            ></div>
-            <div
-              style={{
-                position: "absolute",
-                background: "var(--line-light, #CCCCCC)",
-                left: 0,
-                top: "50%",
-                height: "1px",
-                width: "100%",
-              }}
-            ></div>
+          <div className="pointer-events-none absolute right-10 top-10 h-10 w-10">
+            <div className="absolute left-1/2 top-0 h-full w-px bg-(--line-light)"></div>
+            <div className="absolute left-0 top-1/2 h-px w-full bg-(--line-light)"></div>
           </div>
-          <div
-            style={{
-              position: "absolute",
-              width: "40px",
-              height: "40px",
-              pointerEvents: "none",
-              bottom: "48px",
-              left: "48px",
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                background: "var(--line-light, #CCCCCC)",
-                top: 0,
-                left: "50%",
-                width: "1px",
-                height: "100%",
-              }}
-            ></div>
-            <div
-              style={{
-                position: "absolute",
-                background: "var(--line-light, #CCCCCC)",
-                left: 0,
-                top: "50%",
-                height: "1px",
-                width: "100%",
-              }}
-            ></div>
+          <div className="pointer-events-none absolute bottom-12 left-12 h-10 w-10">
+            <div className="absolute left-1/2 top-0 h-full w-px bg-(--line-light)"></div>
+            <div className="absolute left-0 top-1/2 h-px w-full bg-(--line-light)"></div>
           </div>
-          <div
-            style={{
-              position: "absolute",
-              width: "40px",
-              height: "40px",
-              pointerEvents: "none",
-              bottom: "48px",
-              right: "48px",
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                background: "var(--line-light, #CCCCCC)",
-                top: 0,
-                left: "50%",
-                width: "1px",
-                height: "100%",
-              }}
-            ></div>
-            <div
-              style={{
-                position: "absolute",
-                background: "var(--line-light, #CCCCCC)",
-                left: 0,
-                top: "50%",
-                height: "1px",
-                width: "100%",
-              }}
-            ></div>
+          <div className="pointer-events-none absolute bottom-12 right-12 h-10 w-10">
+            <div className="absolute left-1/2 top-0 h-full w-px bg-(--line-light)"></div>
+            <div className="absolute left-0 top-1/2 h-px w-full bg-(--line-light)"></div>
           </div>
 
-          <div
-            style={{
-              position: "relative",
-              zIndex: 5,
-              textAlign: "center",
-              padding: "40px",
-              maxWidth: "400px",
-            }}
-          >
-            <div
-              style={{
-                width: "1px",
-                height: "60px",
-                background: "var(--text-main, #1A1A1A)",
-                margin: "0 auto 32px",
-              }}
-            ></div>
-            <h2
-              style={{
-                fontFamily: "var(--font-setio)",
-                fontSize: "24px",
-                marginBottom: "16px",
-                textTransform: "uppercase",
-                letterSpacing: "-0.01em",
-              }}
-            >
+          <div className="relative z-5 max-w-[400px] p-10 text-center">
+            <div className="mx-auto mb-8 h-[60px] w-px bg-(--text-main)"></div>
+            <h2 className="mb-4 text-2xl uppercase tracking-[-0.01em] [font-family:var(--font-setio)]">
               Select a route to begin
             </h2>
-            <p
-              style={{
-                fontSize: "12px",
-                color: "var(--text-muted, #666666)",
-                lineHeight: 1.6,
-                marginBottom: "32px",
-                fontFamily: "var(--font-mono-setio)",
-              }}
-            >
+            <p className="mb-8 text-xs leading-[1.6] text-(--text-muted) [font-family:var(--font-mono-setio)]">
               Your canvas is currently empty. Use the explorer or manual entry
               to populate the simulation grid with ride data.
             </p>
             <button
-              onClick={() => router.push("/explore")}
-              style={{
-                background: "transparent",
-                border: "1px solid var(--text-main, #1A1A1A)",
-                color: "var(--text-main, #1A1A1A)",
-                padding: "12px 24px",
-                fontFamily: "var(--font-mono-setio)",
-                fontSize: "10px",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-                letterSpacing: "0.1em",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.background =
-                  "var(--text-main, #1A1A1A)";
-                (e.currentTarget as HTMLButtonElement).style.color =
-                  "var(--bg-color, #F5F5F5)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.background =
-                  "transparent";
-                (e.currentTarget as HTMLButtonElement).style.color =
-                  "var(--text-main, #1A1A1A)";
-              }}
+              onClick={() => router.push("/map")}
+              className="cursor-pointer border border-(--text-main) bg-transparent px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-(--text-main) transition-all duration-200 ease-in-out [font-family:var(--font-mono-setio)] hover:bg-(--text-main) hover:text-(--bg-color)"
             >
               Open Route Library
             </button>
           </div>
 
-          <div style={{ position: "absolute", bottom: "48px", right: "48px" }}>
-            <div
-              style={{
-                textAlign: "right",
-                borderRight: "1px solid var(--line-light, #CCCCCC)",
-                paddingRight: "16px",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: "var(--font-setio)",
-                  fontSize: "14px",
-                  textTransform: "uppercase",
-                  display: "block",
-                }}
-              >
+          <div className="absolute bottom-12 right-12">
+            <div className="border-r border-(--line-light) pr-4 text-right">
+              <span className="block text-[14px] uppercase [font-family:var(--font-setio)]">
                 0.00%
               </span>
-              <span
-                style={{
-                  fontSize: "9px",
-                  color: "var(--text-muted, #666666)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.15em",
-                  display: "block",
-                  marginTop: "4px",
-                  fontFamily: "var(--font-mono-setio)",
-                }}
-              >
+              <span className="mt-1 block text-[9px] uppercase tracking-[0.15em] text-(--text-muted) [font-family:var(--font-mono-setio)]">
                 Simulation Ready
               </span>
             </div>
           </div>
 
-          <div style={{ position: "absolute", top: "40px", right: "48px" }}>
-            <span
-              style={{
-                fontSize: "9px",
-                color: "var(--text-muted, #666666)",
-                textTransform: "uppercase",
-                letterSpacing: "0.15em",
-                textAlign: "right",
-                display: "block",
-                fontFamily: "var(--font-mono-setio)",
-              }}
-            >
+          <div className="absolute right-12 top-32">
+            <span className="block text-right text-[9px] uppercase tracking-[0.15em] text-(--text-muted) [font-family:var(--font-mono-setio)]">
               Status: Standby
             </span>
           </div>

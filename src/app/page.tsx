@@ -45,7 +45,7 @@ export default function Home() {
               </Link>
             ) : (
               <Link href="/auth/signup" className="setio-btn setio-btn-primary">
-                Sign Up Now
+                Get Started
               </Link>
             )}
             <Link href="/explore" className="setio-btn">
