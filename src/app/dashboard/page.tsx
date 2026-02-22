@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { CycleRoute } from "@/types/route";
-import { Loader2 } from "lucide-react";
+import { Loader2, MapPinPlus } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { LogNoAccess } from "iconoir-react";
+import SetioHeader from "@/components/layout/SetioHeader";
 
 const SECTION_LABEL_CLASS =
   "mb-6 block text-[10px] uppercase tracking-[0.3em] text-[var(--text-muted)]";
@@ -92,42 +94,6 @@ function routePath(route: CycleRoute) {
       return `${i === 0 ? "M" : "L"}${x.toFixed(2)},${y.toFixed(2)}`;
     })
     .join(" ");
-}
-
-function DashboardHeader() {
-  return (
-    <header className="fixed inset-x-0 top-0 z-100 flex items-center justify-between border-b border-(--line-light) bg-(--bg-color) px-4 py-4 md:px-12 md:py-6">
-      <div className="text-lg font-medium tracking-[-0.02em] [font-family:var(--font-space-grotesk)] md:text-2xl">
-        PEDAL®PLANNER
-      </div>
-      <nav className="flex gap-3 md:gap-8">
-        <Link
-          href="/discover"
-          className="text-[10px] font-bold uppercase tracking-widest text-(--text-main) md:text-[11px]"
-        >
-          Discover
-        </Link>
-        <Link
-          href="/dashboard"
-          className="border-b-2 border-(--text-main) pb-1 text-[10px] font-bold uppercase tracking-widest text-(--text-main) md:text-[11px]"
-        >
-          Dashboard
-        </Link>
-        <Link
-          href="#"
-          className="text-[10px] font-bold uppercase tracking-widest text-(--text-main) md:text-[11px]"
-        >
-          Analysis
-        </Link>
-        <Link
-          href="/community"
-          className="text-[10px] font-bold uppercase tracking-widest text-(--text-main) md:text-[11px]"
-        >
-          Community
-        </Link>
-      </nav>
-    </header>
-  );
 }
 
 export default function DashboardPage() {
@@ -219,18 +185,18 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-[var(--bg-color)]">
-        <Loader2 className="h-8 w-8 animate-spin text-[var(--text-main)]" />
+      <div className="flex min-h-[70vh] items-center justify-center bg-(--bg-color)">
+        <Loader2 className="h-8 w-8 animate-spin text-(--text-main)" />
       </div>
     );
   }
 
   return (
-    <div className="h-screen overflow-auto bg-[var(--bg-color)] text-[var(--text-main)] [font-family:var(--font-space-mono)] md:overflow-hidden">
-      <DashboardHeader />
+    <div className="h-screen overflow-auto bg-(--bg-color) text-(--text-main) [font-family:var(--font-space-mono)] md:overflow-hidden">
+      <SetioHeader active="dashboard" />
 
       <main className="grid h-full grid-cols-1 pt-20 md:grid-cols-[350px_1fr_300px]">
-        <aside className="flex flex-col border-b border-[var(--line-light)] p-6 md:border-b-0 md:border-r md:p-12">
+        <aside className="flex flex-col border-b border-(--line-light) p-6 md:border-b-0 md:border-r md:p-12">
           <div className="mb-12">
             <span className={SECTION_LABEL_CLASS}>Athlete Profile</span>
             <h2 className="mb-2 text-[32px] uppercase [font-family:var(--font-space-grotesk)]">
@@ -238,13 +204,13 @@ export default function DashboardPage() {
               <br />
               {name.second}
             </h2>
-            <div className="mt-4 border-l border-[var(--line-light)] pl-4">
+            <div className="mt-4 border-l border-(--line-light) pl-4">
               <span
-                className={`text-sm ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}
+                className={`text-sm ${isEmptyDashboard ? "text-(--text-muted)" : ""}`}
               >
                 {isEmptyDashboard ? "— — —" : "CAT 2 Specialist"}
               </span>
-              <span className="block text-[11px] text-[var(--text-muted)]">
+              <span className="block text-[11px] text-(--text-muted)">
                 {isEmptyDashboard ? "Location Not Set" : location}
               </span>
             </div>
@@ -255,22 +221,22 @@ export default function DashboardPage() {
             <div className="mt-4 grid grid-cols-3 gap-3">
               {isEmptyDashboard ? (
                 <>
-                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">
+                  <div className="flex aspect-square items-center justify-center border border-dashed border-(--line-light) text-xs opacity-30">
                     ○
                   </div>
-                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">
+                  <div className="flex aspect-square items-center justify-center border border-dashed border-(--line-light) text-xs opacity-30">
                     ○
                   </div>
-                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">
+                  <div className="flex aspect-square items-center justify-center border border-dashed border-(--line-light) text-xs opacity-30">
                     ○
                   </div>
-                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">
+                  <div className="flex aspect-square items-center justify-center border border-dashed border-(--line-light) text-xs opacity-30">
                     ○
                   </div>
-                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">
+                  <div className="flex aspect-square items-center justify-center border border-dashed border-(--line-light) text-xs opacity-30">
                     ○
                   </div>
-                  <div className="flex aspect-square items-center justify-center border border-dashed border-[var(--line-light)] text-xs opacity-30">
+                  <div className="flex aspect-square items-center justify-center border border-dashed border-(--line-light) text-xs opacity-30">
                     ○
                   </div>
                 </>
@@ -305,90 +271,96 @@ export default function DashboardPage() {
               href="/map"
               className="flex justify-between border border-(--text-main) bg-[#1A1A1A] px-6 py-4 text-left text-[10px] font-bold uppercase tracking-widest text-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
             >
-              Create New Route <span>+</span>
+              Create New Route{" "}
+              <span>
+                <MapPinPlus width={12} height={12} />
+              </span>
             </Link>
             <button
               type="button"
-              className="flex justify-between border border-(--text-main) bg-transparent px-6 py-4 text-left text-[10px] font-bold uppercase tracking-[0.1em] text-(--text-main) transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[var(--text-main)] hover:text-[var(--bg-color)]"
+              className="flex justify-between border border-(--text-main) bg-transparent px-6 py-4 text-left text-[10px] font-bold uppercase tracking-widest text-(--text-main) transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-(--text-main) hover:text-(--bg-color)"
             >
               Upload GPX <span>↑</span>
             </button>
             <button
               type="button"
               onClick={() => signOut()}
-              className="flex justify-between border border-[var(--text-main)] bg-transparent px-6 py-4 text-left text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--text-main)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[var(--text-main)] hover:text-[var(--bg-color)]"
+              className="flex cursor-pointer justify-between border border-(--text-main) bg-transparent px-6 py-4 text-left text-[10px] font-bold uppercase tracking-widest text-(--text-main) transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-(--text-main) hover:text-(--bg-color)"
             >
-              Logout <span>↻</span>
+              Logout{" "}
+              <span>
+                <LogNoAccess width={12} height={12} />
+              </span>
             </button>
           </div>
         </aside>
 
-        <section className="overflow-y-auto bg-[#FBFBFB] p-6 [background-image:radial-gradient(var(--line-light)_0.5px,transparent_0.5px)] [background-size:20px_20px] md:p-12">
+        <section className="overflow-y-auto bg-[#FBFBFB] p-6 bg-[radial-gradient(var(--line-light)_0.5px,transparent_0.5px)] bg-size-[20px_20px] md:p-12">
           <span className={SECTION_LABEL_CLASS}>
             Performance Metrics // 30 Days
           </span>
           <div className="mb-16 grid grid-cols-2 gap-6">
             <div
-              className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-[var(--line-light)]" : "border-l border-[var(--text-main)]"}`}
+              className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-(--line-light)" : "border-l border-(--text-main)"}`}
             >
               <div
-                className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-[var(--line-light)]" : ""}`}
+                className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-(--line-light)" : ""}`}
               >
                 {isEmptyDashboard ? "0" : metrics.totalKm.toFixed(1)}
               </div>
               <div
-                className={`text-[11px] ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}
+                className={`text-[11px] ${isEmptyDashboard ? "text-(--text-muted)" : ""}`}
               >
                 Kilometers Traveled
               </div>
             </div>
             <div
-              className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-[var(--line-light)]" : "border-l border-[var(--text-main)]"}`}
+              className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-(--line-light)" : "border-l border-(--text-main)"}`}
             >
               <div
-                className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-[var(--line-light)]" : ""}`}
+                className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-(--line-light)" : ""}`}
               >
                 {isEmptyDashboard
                   ? "0"
                   : Math.round(metrics.totalElev).toLocaleString("en-US")}
               </div>
               <div
-                className={`text-[11px] ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}
+                className={`text-[11px] ${isEmptyDashboard ? "text-(--text-muted)" : ""}`}
               >
                 Elevation Gain (m)
               </div>
             </div>
             <div
-              className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-[var(--line-light)]" : "border-l border-[var(--text-main)]"}`}
+              className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-(--line-light)" : "border-l border-(--text-main)"}`}
             >
               <div
-                className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-[var(--line-light)]" : ""}`}
+                className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-(--line-light)" : ""}`}
               >
                 {isEmptyDashboard ? "—" : metrics.avgSpeed.toFixed(1)}
               </div>
               <div
-                className={`text-[11px] ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}
+                className={`text-[11px] ${isEmptyDashboard ? "text-(--text-muted)" : ""}`}
               >
                 Avg. Speed (km/h)
               </div>
             </div>
             <div
-              className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-[var(--line-light)]" : "border-l border-[var(--text-main)]"}`}
+              className={`pl-4 ${isEmptyDashboard ? "border-l border-dashed border-(--line-light)" : "border-l border-(--text-main)"}`}
             >
               <div
-                className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-[var(--line-light)]" : ""}`}
+                className={`mb-1 text-5xl leading-none [font-family:var(--font-space-grotesk)] ${isEmptyDashboard ? "text-(--line-light)" : ""}`}
               >
                 {isEmptyDashboard ? "0" : metrics.segments}
               </div>
               <div
-                className={`text-[11px] ${isEmptyDashboard ? "text-[var(--text-muted)]" : ""}`}
+                className={`text-[11px] ${isEmptyDashboard ? "text-(--text-muted)" : ""}`}
               >
                 Segments Conquered
               </div>
             </div>
           </div>
           {isEmptyDashboard && (
-            <div className="mb-16 border-l border-transparent pl-4 text-[11px] text-[var(--text-muted)]">
+            <div className="mb-16 border-l border-transparent pl-4 text-[11px] text-(--text-muted)">
               Complete your first ride to unlock metrics
             </div>
           )}
@@ -411,12 +383,12 @@ export default function DashboardPage() {
                   <path d="M12 13.5L14 8H17" />
                   <path d="M10 8L12 13.5" />
                 </svg>
-                <h4 className="mb-6 text-base uppercase text-[var(--text-muted)] [font-family:var(--font-space-grotesk)]">
+                <h4 className="mb-6 text-base uppercase text-(--text-muted) [font-family:var(--font-space-grotesk)]">
                   No rides logged yet
                 </h4>
                 <Link
                   href="/map"
-                  className="mx-auto flex justify-between border border-[var(--text-main)] bg-[#1A1A1A] px-6 py-4 text-left text-[10px] font-bold uppercase tracking-[0.1em] text-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  className="mx-auto flex justify-between border border-(--text-main) bg-[#1A1A1A] px-6 py-4 text-left text-[10px] font-bold uppercase tracking-[0.1em] text-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 >
                   Upload your first ride
                 </Link>
@@ -427,14 +399,14 @@ export default function DashboardPage() {
                   key={route.id}
                   className="flex gap-6 border-b border-black/5 pb-6"
                 >
-                  <div className="w-[60px] shrink-0 text-[10px] text-[var(--text-muted)]">
+                  <div className="w-[60px] shrink-0 text-[10px] text-(--text-muted)">
                     {formatActivityDate(route.created_at)}
                   </div>
                   <div>
                     <h4 className="mb-1 text-base uppercase [font-family:var(--font-space-grotesk)]">
                       {route.name}
                     </h4>
-                    <p className="text-[11px] text-[var(--text-muted)]">
+                    <p className="text-[11px] text-(--text-muted)">
                       {(route.distance_km ?? 0).toFixed(1)}km •{" "}
                       {Math.round(route.elevation_gain ?? 0)}m Climb •{" "}
                       {route.estimated_time ?? "00:00:00"}
@@ -446,39 +418,39 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        <aside className="border-t border-[var(--line-light)] bg-[var(--bg-color)] px-6 py-8 md:border-l md:border-t-0 md:py-12">
+        <aside className="border-t border-(--line-light) bg-(--bg-color) px-6 py-8 md:border-l md:border-t-0 md:py-12">
           <span className={SECTION_LABEL_CLASS}>Saved Routes</span>
 
           {isEmptyDashboard ? (
             <>
               <Link href="/map" className="mb-8 block cursor-pointer">
-                <div className="mb-3 flex h-[120px] w-full items-center justify-center border border-dashed border-[var(--line-light)] bg-transparent text-2xl text-[var(--line-light)]">
+                <div className="mb-3 flex h-[120px] w-full items-center justify-center border border-dashed border-(--line-light) bg-transparent text-2xl text-(--line-light)">
                   +
                 </div>
                 <div>
-                  <h5 className="text-xs uppercase text-[var(--text-muted)] [font-family:var(--font-space-grotesk)]">
+                  <h5 className="text-xs uppercase text-(--text-muted) [font-family:var(--font-space-grotesk)]">
                     Save a route to see it here
                   </h5>
                 </div>
               </Link>
 
               <Link href="/discover" className="mb-8 block cursor-pointer">
-                <div className="mb-3 flex h-[120px] w-full items-center justify-center border border-dashed border-[var(--line-light)] bg-transparent text-2xl text-[var(--line-light)]">
+                <div className="mb-3 flex h-[120px] w-full items-center justify-center border border-dashed border-(--line-light) bg-transparent text-2xl text-(--line-light)">
                   +
                 </div>
                 <div>
-                  <h5 className="text-xs uppercase text-[var(--text-muted)] [font-family:var(--font-space-grotesk)]">
+                  <h5 className="text-xs uppercase text-(--text-muted) [font-family:var(--font-space-grotesk)]">
                     Explore new territories
                   </h5>
                 </div>
               </Link>
 
               <Link href="/map" className="mb-8 block cursor-pointer">
-                <div className="mb-3 flex h-[120px] w-full items-center justify-center border border-dashed border-[var(--line-light)] bg-transparent text-2xl text-[var(--line-light)]">
+                <div className="mb-3 flex h-[120px] w-full items-center justify-center border border-dashed border-(--line-light) bg-transparent text-2xl text-(--line-light)">
                   +
                 </div>
                 <div>
-                  <h5 className="text-xs uppercase text-[var(--text-muted)] [font-family:var(--font-space-grotesk)]">
+                  <h5 className="text-xs uppercase text-(--text-muted) [font-family:var(--font-space-grotesk)]">
                     Plan your next ascent
                   </h5>
                 </div>
@@ -491,7 +463,7 @@ export default function DashboardPage() {
                 href={route.is_public ? `/explore/${route.id}` : "/map"}
                 className="mb-8 block cursor-pointer"
               >
-                <div className="relative mb-3 h-[120px] w-full overflow-hidden border border-[var(--line-light)] bg-[#EAEAEA]">
+                <div className="relative mb-3 h-[120px] w-full overflow-hidden border border-(--line-light) bg-[#EAEAEA]">
                   <svg
                     className="absolute inset-0 opacity-30"
                     viewBox="0 0 100 50"
@@ -509,7 +481,7 @@ export default function DashboardPage() {
                   <h5 className="text-sm uppercase [font-family:var(--font-space-grotesk)]">
                     {route.name}
                   </h5>
-                  <p className="mt-1 text-[9px] uppercase text-[var(--text-muted)]">
+                  <p className="mt-1 text-[9px] uppercase text-(--text-muted)">
                     {(route.distance_km ?? 0).toFixed(1)} km /{" "}
                     {Math.round(
                       route.elevation_gain ?? route.elevation_loss ?? 0,

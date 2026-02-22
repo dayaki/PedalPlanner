@@ -1,11 +1,11 @@
-import SetioNavbar from "@/components/layout/SetioNavbar";
+import SetioHeader from "@/components/layout/SetioHeader";
 
 export default function CommunityComingSoonPage() {
     return (
         <div className="setio-landing" style={{ display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden", position: "relative" }}>
             <div className="setio-community-grid-bg"></div>
 
-            <SetioNavbar />
+            <SetioHeader active="community" />
 
             <main className="setio-community-hero">
                 <span className="setio-community-label">Community / Feature Status</span>

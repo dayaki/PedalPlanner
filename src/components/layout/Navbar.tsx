@@ -49,6 +49,7 @@ export default function Navbar() {
     pathname === "/discover" ||
     pathname === "/community" ||
     pathname === "/dashboard" ||
+    pathname === "/map" ||
     pathname.startsWith("/explore/")
   )
     return null;

@@ -17,6 +17,7 @@ export default function Footer() {
     pathname === "/discover" ||
     pathname === "/community" ||
     pathname === "/dashboard" ||
+    pathname === "/map" ||
     pathname.startsWith("/explore/")
   )
     return null;

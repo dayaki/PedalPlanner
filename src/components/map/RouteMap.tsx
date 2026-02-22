@@ -48,12 +48,16 @@ const waypointIcon = new L.Icon({
 
 interface MapClickHandlerProps {
   onMapClick: (latlng: { lat: number; lng: number }) => void;
+  onMapMouseMove?: (latlng: { lat: number; lng: number }) => void;
 }
 
-function MapClickHandler({ onMapClick }: MapClickHandlerProps) {
+function MapClickHandler({ onMapClick, onMapMouseMove }: MapClickHandlerProps) {
   useMapEvents({
     click(e) {
       onMapClick({ lat: e.latlng.lat, lng: e.latlng.lng });
+    },
+    mousemove(e) {
+      onMapMouseMove?.({ lat: e.latlng.lat, lng: e.latlng.lng });
     },
   });
   return null;
@@ -97,6 +101,7 @@ interface RouteMapProps {
     index: number,
     latlng: { lat: number; lng: number },
   ) => void;
+  onMapMouseMove?: (latlng: { lat: number; lng: number }) => void;
   interactive?: boolean;
   className?: string;
   id?: string;
@@ -122,6 +127,7 @@ export default function RouteMap({
   routeGeometry,
   onMapClick,
   onWaypointDrag,
+  onMapMouseMove,
   interactive = true,
   className = "h-[600px] w-full",
   id,
@@ -166,7 +172,12 @@ export default function RouteMap({
           url={TILE_LAYERS[tileLayer].url}
         />
 
-        {onMapClick && <MapClickHandler onMapClick={onMapClick} />}
+        {onMapClick && (
+          <MapClickHandler
+            onMapClick={onMapClick}
+            onMapMouseMove={onMapMouseMove}
+          />
+        )}
 
         {waypoints.length === 0 && !routeGeometry && <LocateUser />}
 
