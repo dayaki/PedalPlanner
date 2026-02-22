@@ -337,7 +337,7 @@ export default function MapPage() {
       </div>
 
       {saveOpen && (
-        <div className="fixed inset-0 z-200 flex items-center justify-center bg-black/40 p-4">
+        <div className="fixed inset-0 z-[3000] flex items-center justify-center bg-black/40 p-4">
           <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto border border-(--line-light) bg-(--bg-color) p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-xl uppercase [font-family:var(--font-space-grotesk)]">
@@ -349,7 +349,7 @@ export default function MapPage() {
                 className="text-(--text-muted)"
                 aria-label="Close save dialog"
               >
-                <X className="h-5 w-5" />
+                <Xmark width={26} height={26} />
               </button>
             </div>
             <SaveRouteForm
