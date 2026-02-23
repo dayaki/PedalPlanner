@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { CycleRoute } from "@/types/route";
 import { Loader2, MapPinPlus } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { LogNoAccess } from "iconoir-react";
+import { LogNoAccess, Settings } from "iconoir-react";
 import SetioHeader from "@/components/layout/SetioHeader";
 
 const SECTION_LABEL_CLASS =
@@ -99,8 +99,8 @@ function routePath(route: CycleRoute) {
 export default function DashboardPage() {
   const [routes, setRoutes] = useState<CycleRoute[]>([]);
   const [loading, setLoading] = useState(true);
-  const [displayName, setDisplayName] = useState("Erik Sørensen");
-  const [location, setLocation] = useState("Oslo, Norway");
+  const [displayName, setDisplayName] = useState("Erik Faramde");
+  const [location, setLocation] = useState("Gbagada, Lagos");
   const supabase = createClient();
   const router = useRouter();
 
@@ -198,8 +198,8 @@ export default function DashboardPage() {
       <main className="grid h-full grid-cols-1 pt-20 md:grid-cols-[350px_1fr_300px]">
         <aside className="flex flex-col border-b border-(--line-light) p-6 md:border-b-0 md:border-r md:p-12">
           <div className="mb-12">
-            <span className={SECTION_LABEL_CLASS}>Athlete Profile</span>
-            <h2 className="mb-2 text-[32px] uppercase [font-family:var(--font-space-grotesk)]">
+            <span className={SECTION_LABEL_CLASS}>Profile</span>
+            <h2 className="mb-2 text-[32px] uppercase leading-8.5 [font-family:var(--font-space-grotesk)]">
               {name.first}
               <br />
               {name.second}
@@ -211,7 +211,7 @@ export default function DashboardPage() {
                 {isEmptyDashboard ? "— — —" : "CAT 2 Specialist"}
               </span>
               <span className="block text-[11px] text-(--text-muted)">
-                {isEmptyDashboard ? "Location Not Set" : location}
+                {location ? location : "Location Not Set"}
               </span>
             </div>
           </div>
@@ -268,7 +268,7 @@ export default function DashboardPage() {
           <div className="mt-auto flex flex-col gap-3">
             <span className={SECTION_LABEL_CLASS}>Toolbox</span>
             <Link
-              href="/map"
+              href={isEmptyDashboard ? "/welcome" : "/map"}
               className="flex justify-between border border-(--text-main) bg-[#1A1A1A] px-6 py-4 text-left text-[10px] font-bold uppercase tracking-widest text-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
             >
               Create New Route{" "}
@@ -278,9 +278,13 @@ export default function DashboardPage() {
             </Link>
             <button
               type="button"
-              className="flex justify-between border border-(--text-main) bg-transparent px-6 py-4 text-left text-[10px] font-bold uppercase tracking-widest text-(--text-main) transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-(--text-main) hover:text-(--bg-color)"
+              onClick={() => router.push("/settings")}
+              className="flex cursor-pointer justify-between border border-(--text-main) bg-transparent px-6 py-4 text-left text-[10px] font-bold uppercase tracking-widest text-(--text-main) transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-(--text-main) hover:text-(--bg-color)"
             >
-              Upload GPX <span>↑</span>
+              Settings{" "}
+              <span>
+                <Settings width={12} height={12} />
+              </span>
             </button>
             <button
               type="button"

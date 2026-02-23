@@ -151,7 +151,7 @@ export default function MapPage() {
 
   return (
     <div className="h-screen w-screen overflow-hidden rounded-none bg-(--bg-color) text-(--text-main) [font-family:var(--font-space-mono)]">
-      <SetioHeader active={null} showDashboard={false} showLogin blurred />
+      <SetioHeader active={null} showLogin={false} blurred />
 
       <div className="flex h-full w-full flex-col pt-20 lg:flex-row">
         <aside className="absolute bottom-0 left-0 right-0 z-20 flex h-[44vh] w-full shrink-0 flex-col overflow-y-auto border-t border-(--line-light) bg-(--bg-color) lg:relative lg:h-auto lg:w-[380px] lg:border-r lg:border-t-0">
@@ -196,7 +196,7 @@ export default function MapPage() {
             </div>
 
             {waypoints.length === 0 ? (
-              <p className="text-[11px] text-[var(--text-muted)]">
+              <p className="text-[11px] text-(--text-muted)">
                 Click the map to add your first waypoint.
               </p>
             ) : (
@@ -262,7 +262,7 @@ export default function MapPage() {
                 setSaveOpen(false);
                 setWaypoints([]);
                 setRouteGeometry(null);
-                router.back();
+                router.push("/dashboard");
               }}
               className="flex items-center justify-center gap-2 border border-(--text-main) bg-transparent px-8 py-4 text-center text-[11px] font-bold uppercase tracking-widest transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-(--text-main) hover:text-(--bg-color)"
             >

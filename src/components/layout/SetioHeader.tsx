@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-type NavItem = "discover" | "dashboard" | "analysis" | "community" | "login";
+type NavItem = "discover" | "dashboard" | "community" | "login" | "settings";
 
 interface SetioHeaderProps {
   active?: NavItem | null;
@@ -51,8 +51,8 @@ export default function SetioHeader({
           Community
         </Link>
 
-        <Link href="/dashboard" className={navLinkClass(active === "analysis")}>
-          Profile
+        <Link href="/settings" className={navLinkClass(active === "settings")}>
+          Settings
         </Link>
 
         {showLogin && (
