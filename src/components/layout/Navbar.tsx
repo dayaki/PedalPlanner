@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import type { User } from "@supabase/supabase-js";
 export default function Navbar() {
   const [user, setUser] = useState<User | null>(null);
   const router = useRouter();
+  const pathname = usePathname();
   const supabase = createClient();
 
   useEffect(() => {
@@ -37,12 +38,32 @@ export default function Navbar() {
     router.refresh();
   };
 
+  if (
+    pathname === "/" ||
+    pathname === "/auth/login" ||
+    pathname === "/auth/signup" ||
+    pathname === "/auth/confirm-email" ||
+    pathname === "/auth/forgot-password" ||
+    pathname === "/welcome" ||
+    pathname === "/explore" ||
+    pathname === "/discover" ||
+    pathname === "/community" ||
+    pathname === "/dashboard" ||
+    pathname === "/map" ||
+    pathname === "/settings" ||
+    pathname.startsWith("/explore/")
+  )
+    return null;
+
   return (
     <nav className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2 font-bold text-xl text-green-700">
+            <Link
+              href="/"
+              className="flex items-center gap-2 font-bold text-xl text-green-700"
+            >
               <Bike className="h-6 w-6" />
               CycleRoute
             </Link>
@@ -53,6 +74,13 @@ export default function Navbar() {
               >
                 <Compass className="h-4 w-4" />
                 Explore
+              </Link>
+              <Link
+                href="/discover"
+                className="flex items-center gap-1.5 text-sm text-gray-600 hover:text-green-700 transition-colors"
+              >
+                <Map className="h-4 w-4" />
+                Discover
               </Link>
               {user && (
                 <>

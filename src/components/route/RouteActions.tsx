@@ -1,15 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import {
-  Download,
-  ImageIcon,
-  MapPin,
-  Loader2,
-  Copy,
-  Check,
-} from "lucide-react";
 import { downloadGPX } from "@/lib/gpx";
 import { exportMapImage } from "@/lib/export-image";
 import { generateGoogleMapsLink, generateShareLink } from "@/lib/share";
@@ -81,48 +72,112 @@ export default function RouteActions({
 
   const hasRoute = routeGeometry && routeGeometry.length > 0;
 
+  const tagStyle: React.CSSProperties = {
+    display: "inline-block",
+    padding: "4px 8px",
+    border: "1px solid var(--line-light)",
+    fontSize: "9px",
+    marginRight: "4px",
+    marginBottom: "4px",
+    fontFamily: "var(--font-mono-setio)",
+    textTransform: "uppercase",
+    letterSpacing: "0.05em",
+    cursor: "pointer",
+    background: "transparent",
+    color: "var(--text-main)",
+    transition: "background 0.2s ease, color 0.2s ease",
+  };
+
+  const tagDisabledStyle: React.CSSProperties = {
+    ...tagStyle,
+    opacity: 0.35,
+    cursor: "not-allowed",
+  };
+
   return (
-    <div className="flex flex-wrap gap-2">
-      <Button
-        variant="outline"
-        size="sm"
+    <div style={{ display: "flex", flexWrap: "wrap" }}>
+      <button
+        style={hasRoute ? tagStyle : tagDisabledStyle}
         onClick={handleDownloadGPX}
         disabled={!hasRoute}
+        onMouseEnter={(e) => {
+          if (hasRoute) {
+            (e.currentTarget as HTMLButtonElement).style.background =
+              "var(--text-main)";
+            (e.currentTarget as HTMLButtonElement).style.color =
+              "var(--bg-color)";
+          }
+        }}
+        onMouseLeave={(e) => {
+          (e.currentTarget as HTMLButtonElement).style.background =
+            "transparent";
+          (e.currentTarget as HTMLButtonElement).style.color =
+            "var(--text-main)";
+        }}
       >
-        <Download className="h-4 w-4 mr-1.5" />
-        GPX
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
+        Download GPX
+      </button>
+      <button
+        style={hasRoute && !exportingImage ? tagStyle : tagDisabledStyle}
         onClick={handleExportImage}
         disabled={!hasRoute || exportingImage}
+        onMouseEnter={(e) => {
+          if (hasRoute && !exportingImage) {
+            (e.currentTarget as HTMLButtonElement).style.background =
+              "var(--text-main)";
+            (e.currentTarget as HTMLButtonElement).style.color =
+              "var(--bg-color)";
+          }
+        }}
+        onMouseLeave={(e) => {
+          (e.currentTarget as HTMLButtonElement).style.background =
+            "transparent";
+          (e.currentTarget as HTMLButtonElement).style.color =
+            "var(--text-main)";
+        }}
       >
-        {exportingImage ? (
-          <Loader2 className="h-4 w-4 mr-1.5 animate-spin" />
-        ) : (
-          <ImageIcon className="h-4 w-4 mr-1.5" />
-        )}
-        Image
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
+        {exportingImage ? "Exporting..." : "Export Image"}
+      </button>
+      <button
+        style={waypoints.length >= 2 ? tagStyle : tagDisabledStyle}
         onClick={handleGoogleMaps}
         disabled={waypoints.length < 2}
+        onMouseEnter={(e) => {
+          if (waypoints.length >= 2) {
+            (e.currentTarget as HTMLButtonElement).style.background =
+              "var(--text-main)";
+            (e.currentTarget as HTMLButtonElement).style.color =
+              "var(--bg-color)";
+          }
+        }}
+        onMouseLeave={(e) => {
+          (e.currentTarget as HTMLButtonElement).style.background =
+            "transparent";
+          (e.currentTarget as HTMLButtonElement).style.color =
+            "var(--text-main)";
+        }}
       >
-        <MapPin className="h-4 w-4 mr-1.5" />
         Google Maps
-      </Button>
+      </button>
       {routeId && (
-        <Button variant="outline" size="sm" onClick={handleCopyLink}>
-          {copied ? (
-            <Check className="h-4 w-4 mr-1.5 text-green-600" />
-          ) : (
-            <Copy className="h-4 w-4 mr-1.5" />
-          )}
+        <button
+          style={tagStyle}
+          onClick={handleCopyLink}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLButtonElement).style.background =
+              "var(--text-main)";
+            (e.currentTarget as HTMLButtonElement).style.color =
+              "var(--bg-color)";
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLButtonElement).style.background =
+              "transparent";
+            (e.currentTarget as HTMLButtonElement).style.color =
+              "var(--text-main)";
+          }}
+        >
           {copied ? "Copied!" : "Share Link"}
-        </Button>
+        </button>
       )}
     </div>
   );

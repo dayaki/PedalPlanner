@@ -9,6 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Loader2, Save, ImagePlus, X } from "lucide-react";
 import Image from "next/image";
 import type { SaveRoutePayload, RouteWaypoint } from "@/types/route";
+import { MediaImagePlus, Pocket } from "iconoir-react";
 
 interface SaveRouteFormProps {
   waypoints: RouteWaypoint[];
@@ -164,7 +165,7 @@ export default function SaveRouteForm({
           </div>
         ) : (
           <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-gray-200 rounded-lg cursor-pointer hover:border-green-300 hover:bg-green-50/50 transition-colors">
-            <ImagePlus className="h-6 w-6 text-gray-400 mb-1" />
+            <MediaImagePlus width={24} height={24} className="mb-1" />
             <span className="text-xs text-gray-400">Click to add a photo</span>
             <input
               type="file"
@@ -194,13 +195,13 @@ export default function SaveRouteForm({
 
       <Button
         type="submit"
-        className="w-full bg-green-700 hover:bg-green-800"
+        className="w-full h-13 bg-(--text-main) text-(--bg-color)"
         disabled={disabled || saving || !name.trim() || waypoints.length < 2}
       >
         {saving ? (
           <Loader2 className="h-4 w-4 mr-2 animate-spin" />
         ) : (
-          <Save className="h-4 w-4 mr-2" />
+          <Pocket width={16} height={16} className="mr-2" />
         )}
         Save Route
       </Button>

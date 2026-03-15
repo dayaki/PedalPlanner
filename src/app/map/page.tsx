@@ -1,26 +1,38 @@
 "use client";
 
-import { useState, useCallback } from "react";
 import dynamic from "next/dynamic";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { RotateCcw, Undo2, Smartphone } from "lucide-react";
+import { useCallback, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 import { computeRoute } from "@/lib/routing";
 import { getElevation } from "@/lib/elevation";
-import { createClient } from "@/lib/supabase/client";
-import RouteDetails from "@/components/route/RouteDetails";
-import SaveRouteForm from "@/components/route/SaveRouteForm";
 import type { RouteWaypoint, SaveRoutePayload } from "@/types/route";
+import SaveRouteForm from "@/components/route/SaveRouteForm";
+import { Plus, Undo2, Layers, Settings, X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import SetioHeader from "@/components/layout/SetioHeader";
+import { Xmark } from "iconoir-react";
 
 const RouteMap = dynamic(() => import("@/components/map/RouteMap"), {
   ssr: false,
-  loading: () => (
-    <div className="h-[600px] w-full bg-gray-100 rounded-lg animate-pulse flex items-center justify-center">
-      <p className="text-gray-400">Loading map...</p>
-    </div>
-  ),
+  loading: () => <div className="h-full w-full bg-[#F0F0F0]" />,
 });
+
+const SECTION_LABEL_CLASS =
+  "text-[9px] uppercase tracking-[0.1em] text-[var(--text-muted)]";
+
+function formatCoords(lat: number, lng: number) {
+  const latDir = lat >= 0 ? "N" : "S";
+  const lngDir = lng >= 0 ? "E" : "W";
+  return `${Math.abs(lat).toFixed(4)}° ${latDir}, ${Math.abs(lng).toFixed(4)}° ${lngDir}`;
+}
+
+function difficultyLabel(gain: number | null) {
+  if (!gain) return "UNRATED";
+  if (gain >= 1500) return "HC GRADE";
+  if (gain >= 900) return "CAT 1";
+  if (gain >= 500) return "CAT 2";
+  return "CAT 3";
+}
 
 export default function MapPage() {
   const [waypoints, setWaypoints] = useState<RouteWaypoint[]>([]);
@@ -31,8 +43,16 @@ export default function MapPage() {
   const [estimatedTime, setEstimatedTime] = useState<string | null>(null);
   const [elevationGain, setElevationGain] = useState<number | null>(null);
   const [elevationLoss, setElevationLoss] = useState<number | null>(null);
-  const [elevations, setElevations] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
+  const [hoverCoords, setHoverCoords] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
+  const [saveOpen, setSaveOpen] = useState(false);
+  const [tileLayer, setTileLayer] = useState<"default" | "toner-lite">(
+    "default",
+  );
+
   const router = useRouter();
   const supabase = createClient();
 
@@ -43,7 +63,6 @@ export default function MapPage() {
       setEstimatedTime(null);
       setElevationGain(null);
       setElevationLoss(null);
-      setElevations([]);
       return;
     }
 
@@ -58,7 +77,6 @@ export default function MapPage() {
         const elevData = await getElevation(result.geometry);
         setElevationGain(elevData.gain);
         setElevationLoss(elevData.loss);
-        setElevations(elevData.elevations);
       }
     } catch (err) {
       console.error("Failed to compute route:", err);
@@ -67,7 +85,7 @@ export default function MapPage() {
     }
   }, []);
 
-  const handleMapClick = useCallback(
+  const handleAddWaypoint = useCallback(
     (latlng: { lat: number; lng: number }) => {
       const newWaypoints = [...waypoints, { lat: latlng.lat, lng: latlng.lng }];
       setWaypoints(newWaypoints);
@@ -76,29 +94,25 @@ export default function MapPage() {
     [waypoints, updateRoute],
   );
 
-  const handleReset = () => {
-    setWaypoints([]);
-    setRouteGeometry(null);
-    setDistanceKm(null);
-    setEstimatedTime(null);
-    setElevationGain(null);
-    setElevationLoss(null);
-    setElevations([]);
+  const handleUndo = () => {
+    if (waypoints.length === 0) return;
+    const next = waypoints.slice(0, -1);
+    setWaypoints(next);
+    updateRoute(next);
   };
 
-  const handleUndoLastWaypoint = () => {
-    if (waypoints.length === 0) return;
-    const newWaypoints = waypoints.slice(0, -1);
-    setWaypoints(newWaypoints);
-    updateRoute(newWaypoints);
+  const handleRemoveWaypoint = (index: number) => {
+    const next = waypoints.filter((_, i) => i !== index);
+    setWaypoints(next);
+    updateRoute(next);
   };
 
   const handleWaypointDrag = useCallback(
     (index: number, latlng: { lat: number; lng: number }) => {
-      const newWaypoints = [...waypoints];
-      newWaypoints[index] = { lat: latlng.lat, lng: latlng.lng };
-      setWaypoints(newWaypoints);
-      updateRoute(newWaypoints);
+      const next = [...waypoints];
+      next[index] = { lat: latlng.lat, lng: latlng.lng };
+      setWaypoints(next);
+      updateRoute(next);
     },
     [waypoints, updateRoute],
   );
@@ -136,118 +150,224 @@ export default function MapPage() {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row h-[calc(100vh-4rem)]">
-      <div className="flex-1 relative">
-        <div className="absolute top-4 left-4 z-[1000] bg-white/90 backdrop-blur-sm rounded-lg px-4 py-2 shadow-md">
-          <h1 className="text-lg font-bold text-gray-900">Plan a Route</h1>
-          <p className="text-xs text-gray-500">
-            Click to place waypoints. Drag markers to adjust. Add more points to
-            guide the route.
-          </p>
-        </div>
-        <div className="absolute top-4 right-4 z-[1000] flex gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleUndoLastWaypoint}
-            disabled={waypoints.length === 0}
-            className="bg-white/90 backdrop-blur-sm shadow-md"
-          >
-            <Undo2 className="h-4 w-4 mr-1.5" />
-            Undo
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleReset}
-            disabled={waypoints.length === 0}
-            className="bg-white/90 backdrop-blur-sm shadow-md"
-          >
-            <RotateCcw className="h-4 w-4 mr-1.5" />
-            Reset
-          </Button>
-        </div>
+    <div className="h-screen w-screen overflow-hidden rounded-none bg-(--bg-color) text-(--text-main) [font-family:var(--font-space-mono)]">
+      <SetioHeader active={null} showLogin={false} blurred />
 
-        <RouteMap
-          id="route-map"
-          waypoints={waypoints}
-          routeGeometry={routeGeometry}
-          onMapClick={handleMapClick}
-          onWaypointDrag={handleWaypointDrag}
-          className="h-full w-full"
-        />
-        {loading && (
-          <div className="absolute bottom-4 left-4 z-[1000] bg-white/90 backdrop-blur-sm rounded-lg px-4 py-2 shadow-md">
-            <p className="text-sm text-gray-500 animate-pulse">
-              Snapping to roads...
-            </p>
-          </div>
-        )}
-      </div>
+      <div className="flex h-full w-full flex-col pt-20 lg:flex-row">
+        <aside className="absolute bottom-0 left-0 right-0 z-20 flex h-[44vh] w-full shrink-0 flex-col overflow-y-auto border-t border-(--line-light) bg-(--bg-color) lg:relative lg:h-auto lg:w-[380px] lg:border-r lg:border-t-0">
+          <div className="border-b border-(--line-light) p-8">
+            <h2 className="mb-6 text-2xl uppercase [font-family:var(--font-space-grotesk)]">
+              Route Builder
+            </h2>
 
-      <div className="w-full lg:w-96 lg:h-full overflow-y-auto border-l bg-white p-4 space-y-4">
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-lg">Route Details</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {waypoints.length < 2 ? (
-              <p className="text-sm text-gray-400">
-                Place at least 2 waypoints to see route details.
-              </p>
-            ) : (
-              <RouteDetails
-                distanceKm={distanceKm}
-                estimatedTime={estimatedTime}
-                elevationGain={elevationGain}
-                elevationLoss={elevationLoss}
-                elevations={elevations}
-              />
-            )}
-          </CardContent>
-        </Card>
-
-        {waypoints.length >= 2 && (
-          <>
-            <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Save Route</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <SaveRouteForm
-                  waypoints={waypoints}
-                  routeGeometry={routeGeometry}
-                  distanceKm={distanceKm}
-                  elevationGain={elevationGain}
-                  elevationLoss={elevationLoss}
-                  estimatedTime={estimatedTime}
-                  onSave={handleSave}
-                />
-              </CardContent>
-            </Card>
-
-            <div className="rounded-lg border border-blue-100 bg-blue-50 p-4">
-              <div className="flex items-start gap-2">
-                <Smartphone className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-sm font-medium text-blue-900">
-                    How to follow this route
-                  </p>
-                  <ol className="text-xs text-blue-700 mt-1.5 space-y-1 list-decimal list-inside">
-                    <li>Save your route, then go to your dashboard</li>
-                    <li>Download the GPX file from the route page</li>
-                    <li>
-                      Open the GPX file on your phone (Google Maps, Komoot, or
-                      Ride with GPS) or upload it to your cycling computer
-                      (Garmin, Wahoo)
-                    </li>
-                  </ol>
+            <div className="mb-8 grid grid-cols-2 gap-6">
+              <div className="border-l border-(--line-light) pl-3">
+                <span className="block text-lg font-medium [font-family:var(--font-space-grotesk)]">
+                  {distanceKm ? `${distanceKm.toFixed(1)} KM` : "0.0 KM"}
+                </span>
+                <span className={SECTION_LABEL_CLASS}>Distance</span>
+              </div>
+              <div className="border-l border-(--line-light) pl-3">
+                <span className="block text-lg font-medium [font-family:var(--font-space-grotesk)]">
+                  {Math.round(elevationGain ?? 0).toLocaleString("en-US")} M
+                </span>
+                <span className={SECTION_LABEL_CLASS}>Elev. Gain</span>
+              </div>
+              <div className="border-l border-(--line-light) pl-3">
+                <span className="block text-lg font-medium [font-family:var(--font-space-grotesk)]">
+                  {estimatedTime ?? "00:00:00"}
+                </span>
+                <span className={SECTION_LABEL_CLASS}>Est. Time</span>
+              </div>
+              <div className="border-l border-(--line-light) pl-3">
+                <div className="mt-1 inline-block border border-(--text-main) px-3 py-1 text-[10px] font-bold uppercase">
+                  {difficultyLabel(elevationGain)}
                 </div>
+                <span className="mt-1 block text-[9px] uppercase tracking-widest text-(--text-muted)">
+                  Difficulty
+                </span>
               </div>
             </div>
-          </>
-        )}
+          </div>
+
+          <div className="flex-1 p-8">
+            <div className="mb-6 text-[9px] uppercase tracking-widest text-(--text-muted)">
+              Waypoint Sequence
+            </div>
+
+            {waypoints.length === 0 ? (
+              <p className="text-[11px] text-(--text-muted)">
+                Click the map to add your first waypoint.
+              </p>
+            ) : (
+              waypoints.map((wp, index) => {
+                const isLast = index === waypoints.length - 1;
+                return (
+                  <div
+                    key={`${wp.lat}-${wp.lng}-${index}`}
+                    className="relative flex items-start gap-4 pb-6"
+                  >
+                    {!isLast && (
+                      <span className="absolute left-[5px] top-[15px] bottom-0 w-px bg-[var(--line-light)]" />
+                    )}
+                    <span
+                      className={`z-[2] mt-1 h-3 w-3 rounded-full border-2 border-[var(--text-main)] ${
+                        isLast
+                          ? "bg-[var(--text-main)]"
+                          : "bg-[var(--bg-color)]"
+                      }`}
+                    />
+                    <div className="flex-1">
+                      <div className="mb-1 text-[11px] font-bold uppercase">
+                        {index === 0
+                          ? "Start Point"
+                          : isLast
+                            ? "Final Summit"
+                            : `Waypoint ${index}`}
+                      </div>
+                      <div className="text-[10px] text-[var(--text-muted)]">
+                        {formatCoords(wp.lat, wp.lng)}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveWaypoint(index)}
+                      className="px-1 text-base text-[var(--text-muted)]"
+                      aria-label="Remove waypoint"
+                    >
+                      ×
+                    </button>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          <div className="flex flex-col gap-3 border-t border-(--line-light) p-8">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setSaveOpen(true);
+              }}
+              disabled={waypoints.length < 2}
+              className="border border-(--text-main) bg-(--text-main) px-8 py-4 text-center text-[11px] font-bold uppercase tracking-widest text-(--bg-color) disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Save Route
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setSaveOpen(false);
+                setWaypoints([]);
+                setRouteGeometry(null);
+                router.push("/dashboard");
+              }}
+              className="flex items-center justify-center gap-2 border border-(--text-main) bg-transparent px-8 py-4 text-center text-[11px] font-bold uppercase tracking-widest transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-(--text-main) hover:text-(--bg-color)"
+            >
+              <Xmark height={16} width={16} /> Cancel
+            </button>
+          </div>
+        </aside>
+
+        <main className="relative flex-1 overflow-hidden bg-[#F0F0F0]">
+          <RouteMap
+            id="route-map"
+            waypoints={waypoints}
+            routeGeometry={routeGeometry}
+            onMapClick={handleAddWaypoint}
+            onWaypointDrag={handleWaypointDrag}
+            onMapMouseMove={(latlng) => setHoverCoords(latlng)}
+            className="h-full w-full"
+            tileLayer={tileLayer}
+          />
+
+          {loading && (
+            <div className="absolute bottom-4 left-4 z-[1000] border border-(--line-light) bg-[rgba(245,245,245,0.95)] px-3 py-2 text-[10px] uppercase tracking-widest">
+              Snapping to roads...
+            </div>
+          )}
+
+          <div className="absolute right-8 top-8 z-1000 flex flex-col gap-2">
+            <button
+              type="button"
+              title="Add Point"
+              className="flex h-12 w-12 items-center justify-center border border-(--line-light) bg-(--bg-color) transition-all hover:border-(--text-main) hover:bg-white"
+            >
+              <Plus className="h-[18px] w-[18px]" />
+            </button>
+            <button
+              type="button"
+              title="Undo"
+              onClick={handleUndo}
+              className="flex h-12 w-12 items-center justify-center border border-(--line-light) bg-(--bg-color) transition-all hover:border-(--text-main) hover:bg-white"
+            >
+              <Undo2 className="h-[18px] w-[18px]" />
+            </button>
+            <button
+              type="button"
+              title="Layers"
+              onClick={() =>
+                setTileLayer((prev) =>
+                  prev === "default" ? "toner-lite" : "default",
+                )
+              }
+              className="flex h-12 w-12 items-center justify-center border border-(--line-light) bg-(--bg-color) transition-all hover:border-(--text-main) hover:bg-white"
+            >
+              <Layers className="h-[18px] w-[18px]" />
+            </button>
+            <button
+              type="button"
+              title="Settings"
+              className="flex h-12 w-12 items-center justify-center border border-(--line-light) bg-(--bg-color) transition-all hover:border-(--text-main) hover:bg-white"
+            >
+              <Settings className="h-[18px] w-[18px]" />
+            </button>
+          </div>
+
+          <div className="absolute bottom-8 right-8 z-1000">
+            <span className="bg-[rgba(245,245,245,0.9)] px-2 py-1 text-[9px] uppercase tracking-widest text-(--text-muted)">
+              {hoverCoords
+                ? `Lat: ${hoverCoords.lat.toFixed(4)}° Lng: ${hoverCoords.lng.toFixed(4)}°`
+                : "Lat: -- Lng: --"}
+            </span>
+          </div>
+        </main>
       </div>
+
+      {saveOpen && (
+        <div className="fixed inset-0 z-[3000] flex items-center justify-center bg-black/40 p-4">
+          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto border border-(--line-light) bg-(--bg-color) p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="text-xl uppercase [font-family:var(--font-space-grotesk)]">
+                Save Route
+              </h3>
+              <button
+                type="button"
+                onClick={() => setSaveOpen(false)}
+                className="text-(--text-muted)"
+                aria-label="Close save dialog"
+              >
+                <Xmark width={26} height={26} />
+              </button>
+            </div>
+            <SaveRouteForm
+              waypoints={waypoints}
+              routeGeometry={routeGeometry}
+              distanceKm={distanceKm}
+              elevationGain={elevationGain}
+              elevationLoss={elevationLoss}
+              estimatedTime={estimatedTime}
+              onSave={async (payload, photo) => {
+                await handleSave(payload, photo);
+                setSaveOpen(false);
+              }}
+              disabled={waypoints.length < 2}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
