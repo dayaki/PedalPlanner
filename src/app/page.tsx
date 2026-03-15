@@ -4,7 +4,7 @@ import Link from "next/link";
 import SetioNavbar from "@/components/layout/SetioNavbar";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import type { User } from "@supabase/supabase-js";
+import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
 import { appVersion } from "@/lib/utils";
 
 export default function Home() {
@@ -27,9 +27,11 @@ export default function Home() {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange(
+      (_event: AuthChangeEvent, session: Session | null) => {
       setUser(session?.user ?? null);
-    });
+      },
+    );
 
     return () => subscription.unsubscribe();
   }, [supabase]);
