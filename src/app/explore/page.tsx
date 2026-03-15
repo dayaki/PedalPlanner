@@ -4,6 +4,7 @@ import Link from "next/link";
 import SetioNavbar from "@/components/layout/SetioNavbar";
 import ExploreFilters from "@/components/explore/ExploreFilters";
 import {
+  NIGERIAN_STATE_OPTIONS,
   getClimbCategory,
   getClimbCategoryLabel,
   getNigeriaStateLabel,
@@ -15,6 +16,18 @@ import {
   parseSortFilter,
 } from "@/lib/route-classification";
 
+const ENABLED_EXPLORE_REGION_SLUGS = [
+  "lagos",
+  "ogun",
+  "oyo",
+  "osun",
+  "ondo",
+  "ekiti",
+  "fct-abuja",
+  "kaduna",
+  "plateau",
+] as const;
+
 type ExplorePageProps = {
   searchParams?:
     | Promise<Record<string, string | string[] | undefined>>
@@ -24,7 +37,15 @@ type ExplorePageProps = {
 export default async function ExplorePage({ searchParams }: ExplorePageProps) {
   const supabase = await createClient();
   const resolvedSearchParams = searchParams ? await searchParams : {};
-  const region = parseRegionFilter(resolvedSearchParams.region);
+  const enabledRegionOptions = NIGERIAN_STATE_OPTIONS.filter((option) =>
+    ENABLED_EXPLORE_REGION_SLUGS.includes(
+      option.slug as (typeof ENABLED_EXPLORE_REGION_SLUGS)[number],
+    ),
+  );
+  const region = parseRegionFilter(
+    resolvedSearchParams.region,
+    enabledRegionOptions.map((option) => option.slug),
+  );
   const difficulty = parseDifficultyFilter(resolvedSearchParams.difficulty);
   const distance = parseDistanceFilter(resolvedSearchParams.distance);
   const sort = parseSortFilter(resolvedSearchParams.sort);
@@ -100,6 +121,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
         </p>
 
         <ExploreFilters
+          regionOptions={enabledRegionOptions}
           region={region}
           difficulty={difficulty}
           distance={distance}

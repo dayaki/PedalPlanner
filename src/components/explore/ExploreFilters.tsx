@@ -6,14 +6,15 @@ import { useTransition } from "react";
 import {
   DIFFICULTY_OPTIONS,
   DISTANCE_OPTIONS,
-  NIGERIAN_STATE_OPTIONS,
   SORT_OPTIONS,
   type DifficultyFilter,
   type DistanceFilter,
   type ExploreSort,
+  type NigeriaStateOption,
 } from "@/lib/route-classification";
 
 interface ExploreFiltersProps {
+  regionOptions: NigeriaStateOption[];
   region: string;
   difficulty: DifficultyFilter;
   distance: DistanceFilter;
@@ -22,6 +23,7 @@ interface ExploreFiltersProps {
 }
 
 export default function ExploreFilters({
+  regionOptions,
   region,
   difficulty,
   distance,
@@ -62,7 +64,7 @@ export default function ExploreFilters({
             onChange={(event) => updateFilter("region", event.target.value)}
           >
             <option value="all">All Nigeria</option>
-            {NIGERIAN_STATE_OPTIONS.map((option) => (
+            {regionOptions.map((option) => (
               <option key={option.slug} value={option.slug}>
                 {option.label}
               </option>

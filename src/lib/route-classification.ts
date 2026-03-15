@@ -4,7 +4,7 @@ export type DistanceBucketSlug = "short" | "medium" | "long" | "epic";
 export type DistanceFilter = "all" | DistanceBucketSlug;
 export type ExploreSort = "newest" | "elevation" | "distance";
 
-type NigeriaStateOption = {
+export type NigeriaStateOption = {
   label: string;
   slug: string;
   aliases?: string[];
@@ -218,10 +218,15 @@ export function parseSortFilter(
     : "newest";
 }
 
-export function parseRegionFilter(value: string | string[] | undefined) {
+export function parseRegionFilter(
+  value: string | string[] | undefined,
+  allowedRegions?: string[],
+) {
   const candidate = Array.isArray(value) ? value[0] : value;
   if (!candidate || candidate === "all") return "all";
-  return NIGERIAN_STATE_OPTIONS.some((option) => option.slug === candidate)
+
+  const allowed = allowedRegions ?? NIGERIAN_STATE_OPTIONS.map((option) => option.slug);
+  return allowed.includes(candidate)
     ? candidate
     : "all";
 }
