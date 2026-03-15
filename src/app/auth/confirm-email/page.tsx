@@ -1,20 +1,25 @@
 "use client";
 
-import { useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { Loader2 } from "lucide-react";
+import { appVersion } from "@/lib/utils";
 
-function ConfirmEmailContent() {
-  const searchParams = useSearchParams();
-  const email = searchParams.get("email") || "";
+const PENDING_SIGNUP_EMAIL_KEY = "pending-signup-email";
+
+export default function ConfirmEmailPage() {
   const supabase = createClient();
+  const [email, setEmail] = useState("");
 
   const [resendLoading, setResendLoading] = useState(false);
   const [resendStatus, setResendStatus] = useState<"idle" | "sent" | "error">(
     "idle",
   );
+
+  useEffect(() => {
+    setEmail(window.localStorage.getItem(PENDING_SIGNUP_EMAIL_KEY) || "");
+  }, []);
 
   const handleResend = async () => {
     if (!email) return;
@@ -46,10 +51,7 @@ function ConfirmEmailContent() {
           <Link href="/explore" className="setio-nav-link">
             Discover
           </Link>
-          <Link href="#" className="setio-nav-link">
-            Analysis
-          </Link>
-          <Link href="#" className="setio-nav-link">
+          <Link href="/community" className="setio-nav-link">
             Community
           </Link>
           <Link href="/auth/login" className="setio-nav-link">
@@ -131,7 +133,7 @@ function ConfirmEmailContent() {
             <div>
               <button
                 onClick={handleResend}
-                disabled={resendLoading}
+                disabled={resendLoading || !email}
                 style={{
                   background: "transparent",
                   border: "1px solid #1A1A1A",
@@ -141,7 +143,8 @@ function ConfirmEmailContent() {
                   fontSize: "11px",
                   fontWeight: 700,
                   textTransform: "uppercase",
-                  cursor: resendLoading ? "not-allowed" : "pointer",
+                  cursor: resendLoading || !email ? "not-allowed" : "pointer",
+                  opacity: email ? 1 : 0.5,
                   letterSpacing: "0.1em",
                   width: "100%",
                   display: "flex",
@@ -151,7 +154,7 @@ function ConfirmEmailContent() {
                   transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
                 }}
                 onMouseEnter={(e) => {
-                  if (!resendLoading) {
+                  if (!resendLoading && email) {
                     (e.currentTarget as HTMLButtonElement).style.background =
                       "#1A1A1A";
                     (e.currentTarget as HTMLButtonElement).style.color =
@@ -223,20 +226,12 @@ function ConfirmEmailContent() {
                 paddingRight: "16px",
               }}
             >
-              <span className="setio-stat-val">V1.0.42</span>
+              <span className="setio-stat-val">V{appVersion}</span>
               <span className="setio-stat-label">System Protocol</span>
             </div>
           </div>
         </section>
       </div>
     </div>
-  );
-}
-
-export default function ConfirmEmailPage() {
-  return (
-    <Suspense>
-      <ConfirmEmailContent />
-    </Suspense>
   );
 }

@@ -5,19 +5,25 @@ import SetioNavbar from "@/components/layout/SetioNavbar";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
+import { appVersion } from "@/lib/utils";
 
 export default function Home() {
   const [user, setUser] = useState<User | null>(null);
   const supabase = createClient();
 
   useEffect(() => {
-    const getUser = async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      setUser(user);
+    const loadSession = async () => {
+      try {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        setUser(session?.user ?? null);
+      } catch {
+        setUser(null);
+      }
     };
-    getUser();
+
+    loadSession();
 
     const {
       data: { subscription },
@@ -26,7 +32,7 @@ export default function Home() {
     });
 
     return () => subscription.unsubscribe();
-  }, [supabase.auth]);
+  }, [supabase]);
 
   return (
     <div className="setio-landing">
@@ -34,13 +40,13 @@ export default function Home() {
 
       <div className="setio-split-layout">
         <section className="setio-left-panel">
-          <span className="setio-hero-label">Pedal Planner V1.0</span>
+          <span className="setio-hero-label">Pedal Planner V{appVersion}</span>
           <h1 className="setio-hero-title">
-            {/* Discover routes.
+            Discover routes.
             <br /> Map yours.
-            <br /> Ride further. */}
+            <br /> Ride further.
             {/* Discover new terrain without the guesswork. */}
-            Discover new cycling routes across Nigeria.
+            {/* Discover new cycling routes across Nigeria. */}
           </h1>
           <div className="setio-hero-actions">
             {user ? (
@@ -57,7 +63,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="setio-bottom-stats">
+          {/* <div className="setio-bottom-stats">
             <div className="setio-stat-group">
               <span className="setio-stat-val">12,400+</span>
               <span className="setio-stat-label">Mapped Segments</span>
@@ -66,7 +72,7 @@ export default function Home() {
               <span className="setio-stat-val">HC Grade</span>
               <span className="setio-stat-label">Global Rankings</span>
             </div>
-          </div>
+          </div> */}
         </section>
 
         <section className="setio-right-panel">

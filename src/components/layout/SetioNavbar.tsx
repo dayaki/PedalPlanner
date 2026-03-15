@@ -16,13 +16,18 @@ export default function SetioNavbar({ transparent = false }: SetioNavbarProps) {
   const supabase = createClient();
 
   useEffect(() => {
-    const getUser = async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      setUser(user);
+    const loadSession = async () => {
+      try {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        setUser(session?.user ?? null);
+      } catch {
+        setUser(null);
+      }
     };
-    getUser();
+
+    loadSession();
 
     const {
       data: { subscription },
@@ -31,7 +36,7 @@ export default function SetioNavbar({ transparent = false }: SetioNavbarProps) {
     });
 
     return () => subscription.unsubscribe();
-  }, [supabase.auth]);
+  }, [supabase]);
 
   const headerStyle = transparent
     ? {}
@@ -48,6 +53,9 @@ export default function SetioNavbar({ transparent = false }: SetioNavbarProps) {
         PEDAL®PLANNER
       </Link>
       <nav className="setio-nav-links">
+        <Link href="/" className="setio-nav-link">
+          Home
+        </Link>
         <Link
           href="/explore"
           className="setio-nav-link"
@@ -62,7 +70,7 @@ export default function SetioNavbar({ transparent = false }: SetioNavbarProps) {
         >
           Explore
         </Link>
-        <Link
+        {/* <Link
           href="/discover"
           className="setio-nav-link"
           style={
@@ -75,10 +83,7 @@ export default function SetioNavbar({ transparent = false }: SetioNavbarProps) {
           }
         >
           Discover
-        </Link>
-        <Link href="#" className="setio-nav-link">
-          Analysis
-        </Link>
+        </Link> */}
         <Link
           href="/community"
           className="setio-nav-link"

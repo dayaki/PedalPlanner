@@ -7,7 +7,7 @@ import { computeRoute } from "@/lib/routing";
 import { getElevation } from "@/lib/elevation";
 import type { RouteWaypoint, SaveRoutePayload } from "@/types/route";
 import SaveRouteForm from "@/components/route/SaveRouteForm";
-import { Plus, Undo2, Layers, Settings, X } from "lucide-react";
+import { Plus, Undo2, Layers, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
 import SetioHeader from "@/components/layout/SetioHeader";
 import { Xmark } from "iconoir-react";
@@ -119,8 +119,10 @@ export default function MapPage() {
 
   const handleSave = async (payload: SaveRoutePayload, photo: File | null) => {
     const {
-      data: { user },
-    } = await supabase.auth.getUser();
+      data: { session },
+    } = await supabase.auth.getSession();
+    const user = session?.user ?? null;
+
     if (!user) throw new Error("Not authenticated");
 
     let photo_url: string | null = null;

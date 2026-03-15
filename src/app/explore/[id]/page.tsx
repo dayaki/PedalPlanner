@@ -133,7 +133,7 @@ export default function ExploreRoutePage() {
       const [
         { data: routeData },
         {
-          data: { user: currentUser },
+          data: { session },
         },
         { data: commentsData },
       ] = await Promise.all([
@@ -143,7 +143,7 @@ export default function ExploreRoutePage() {
           .eq("id", params.id)
           .eq("is_public", true)
           .single(),
-        supabase.auth.getUser(),
+        supabase.auth.getSession(),
         supabase
           .from("route_comments")
           .select("id, user_email, body, created_at")
@@ -152,7 +152,7 @@ export default function ExploreRoutePage() {
       ]);
 
       setRoute(routeData as CycleRoute | null);
-      setUser(currentUser);
+      setUser(session?.user ?? null);
       setComments((commentsData as RouteComment[]) ?? []);
       setLoading(false);
 
