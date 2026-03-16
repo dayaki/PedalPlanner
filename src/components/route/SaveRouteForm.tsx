@@ -6,10 +6,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { Loader2, Save, ImagePlus, X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 import Image from "next/image";
 import type { SaveRoutePayload, RouteWaypoint } from "@/types/route";
 import { MediaImagePlus, Pocket } from "iconoir-react";
+import { NIGERIAN_STATE_OPTIONS } from "@/lib/route-classification";
 
 interface SaveRouteFormProps {
   waypoints: RouteWaypoint[];
@@ -41,6 +42,8 @@ export default function SaveRouteForm({
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const fieldClass =
+    "flex h-9 w-full rounded-md border border-gray-200 bg-transparent px-3 py-2 text-sm shadow-xs outline-none transition-colors focus:border-gray-400";
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -136,12 +139,19 @@ export default function SaveRouteForm({
         </div>
         <div className="space-y-2">
           <Label htmlFor="route-state">State</Label>
-          <Input
+          <select
             id="route-state"
-            placeholder="Lagos"
             value={state}
             onChange={(e) => setState(e.target.value)}
-          />
+            className={fieldClass}
+          >
+            <option value="">Select Nigerian state</option>
+            {NIGERIAN_STATE_OPTIONS.map((option) => (
+              <option key={option.slug} value={option.label}>
+                {option.label}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 
