@@ -1,8 +1,3 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useTransition } from "react";
 import {
   DIFFICULTY_OPTIONS,
   DISTANCE_OPTIONS,
@@ -19,7 +14,8 @@ interface ExploreFiltersProps {
   difficulty: DifficultyFilter;
   distance: DistanceFilter;
   sort: ExploreSort;
-  resultCount: number;
+  isPending: boolean;
+  onFilterChange: (key: string, value: string) => void;
 }
 
 export default function ExploreFilters({
@@ -28,40 +24,22 @@ export default function ExploreFilters({
   difficulty,
   distance,
   sort,
-  resultCount,
+  isPending,
+  onFilterChange,
 }: ExploreFiltersProps) {
-  const pathname = usePathname();
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const [isPending, startTransition] = useTransition();
-
-  const updateFilter = (key: string, value: string) => {
-    const params = new URLSearchParams(searchParams.toString());
-
-    if (value === "all" || (key === "sort" && value === "newest")) {
-      params.delete(key);
-    } else {
-      params.set(key, value);
-    }
-
-    const query = params.toString();
-
-    startTransition(() => {
-      router.replace(query ? `${pathname}?${query}` : pathname, {
-        scroll: false,
-      });
-    });
-  };
-
   return (
-    <div className="setio-filter-bar">
+    <div
+      className={`setio-filter-bar${isPending ? " setio-filter-bar-pending" : ""}`}
+      aria-busy={isPending}
+    >
       <div className="setio-filter-group">
         <div className="setio-filter-item">
           <span className="setio-filter-label">Region</span>
           <select
             className="setio-filter-select"
             value={region}
-            onChange={(event) => updateFilter("region", event.target.value)}
+            disabled={isPending}
+            onChange={(event) => onFilterChange("region", event.target.value)}
           >
             <option value="all">All Nigeria</option>
             {regionOptions.map((option) => (
@@ -77,7 +55,10 @@ export default function ExploreFilters({
           <select
             className="setio-filter-select"
             value={difficulty}
-            onChange={(event) => updateFilter("difficulty", event.target.value)}
+            disabled={isPending}
+            onChange={(event) =>
+              onFilterChange("difficulty", event.target.value)
+            }
           >
             {DIFFICULTY_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -92,7 +73,8 @@ export default function ExploreFilters({
           <select
             className="setio-filter-select"
             value={distance}
-            onChange={(event) => updateFilter("distance", event.target.value)}
+            disabled={isPending}
+            onChange={(event) => onFilterChange("distance", event.target.value)}
           >
             {DISTANCE_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -111,7 +93,8 @@ export default function ExploreFilters({
         <select
           className="setio-filter-select"
           value={sort}
-          onChange={(event) => updateFilter("sort", event.target.value)}
+          disabled={isPending}
+          onChange={(event) => onFilterChange("sort", event.target.value)}
         >
           {SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -119,12 +102,6 @@ export default function ExploreFilters({
             </option>
           ))}
         </select>
-        <span className="setio-filter-meta">
-          {isPending ? "Updating..." : `${resultCount} route${resultCount === 1 ? "" : "s"} shown`}
-        </span>
-        <Link href={pathname} className="setio-filter-reset">
-          Clear Filters
-        </Link>
       </div>
     </div>
   );

@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { CycleRoute } from "@/types/route";
 import Link from "next/link";
 import SetioNavbar from "@/components/layout/SetioNavbar";
-import ExploreFilters from "@/components/explore/ExploreFilters";
+import ExplorePageShell from "@/components/explore/ExplorePageShell";
 import {
   NIGERIAN_STATE_OPTIONS,
   getClimbCategory,
@@ -49,6 +49,11 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
   const difficulty = parseDifficultyFilter(resolvedSearchParams.difficulty);
   const distance = parseDistanceFilter(resolvedSearchParams.distance);
   const sort = parseSortFilter(resolvedSearchParams.sort);
+  const hasActiveFilters =
+    region !== "all" ||
+    difficulty !== "all" ||
+    distance !== "all" ||
+    sort !== "newest";
 
   const { data: routes } = await supabase
     .from("routes")
@@ -120,44 +125,16 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
           CURATED SEGMENTS FROM THE COMMUNITY
         </p>
 
-        <ExploreFilters
+        <ExplorePageShell
           regionOptions={enabledRegionOptions}
           region={region}
           difficulty={difficulty}
           distance={distance}
           sort={sort}
+          hasPublicRoutes={publicRoutes.length > 0}
+          hasActiveFilters={hasActiveFilters}
           resultCount={filteredRoutes.length}
-        />
-
-        {publicRoutes.length === 0 ? (
-          <div
-            style={{
-              textAlign: "center",
-              padding: "80px 0",
-              fontFamily: "var(--font-mono-setio)",
-              color: "var(--text-muted)",
-              fontSize: "14px",
-              textTransform: "uppercase",
-              letterSpacing: "0.1em",
-            }}
-          >
-            NO PUBLIC ROUTES FOUND IN THE ARCHIVE
-          </div>
-        ) : filteredRoutes.length === 0 ? (
-          <div
-            style={{
-              textAlign: "center",
-              padding: "80px 0",
-              fontFamily: "var(--font-mono-setio)",
-              color: "var(--text-muted)",
-              fontSize: "14px",
-              textTransform: "uppercase",
-              letterSpacing: "0.1em",
-            }}
-          >
-            NO ROUTES MATCH THE CURRENT FILTERS
-          </div>
-        ) : (
+        >
           <div className="setio-routes-grid">
             {filteredRoutes.map(({ route, climbLabel, locationLabel }, index) => {
                 const distanceKm =
@@ -309,7 +286,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
                 );
               })}
           </div>
-        )}
+        </ExplorePageShell>
       </main>
     </div>
   );

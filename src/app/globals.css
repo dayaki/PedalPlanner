@@ -647,6 +647,10 @@
   padding-bottom: 24px;
 }
 
+.setio-filter-bar-pending {
+  opacity: 0.7;
+}
+
 .setio-filter-group {
   display: flex;
   flex-wrap: wrap;
@@ -678,6 +682,10 @@
   outline: none;
 }
 
+.setio-filter-select:disabled {
+  cursor: wait;
+}
+
 .setio-filter-meta {
   font-size: 10px;
   color: var(--text-muted);
@@ -694,6 +702,14 @@
   font-family: var(--font-mono-setio);
   text-decoration: none;
   border-bottom: 1px solid var(--text-main);
+}
+
+.setio-filter-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
 .setio-routes-grid {
