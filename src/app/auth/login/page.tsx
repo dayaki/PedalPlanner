@@ -45,24 +45,21 @@ export default function LoginPage() {
     >
       <header className="setio-header">
         <Link href="/" className="setio-brand-logo">
-          SETIO®VELO
+          PEDAL®PLANNER
         </Link>
         <nav className="setio-nav-links">
           <Link href="/explore" className="setio-nav-link">
             Discover
           </Link>
-          <Link href="#" className="setio-nav-link">
-            Analysis
-          </Link>
-          <Link href="#" className="setio-nav-link">
+          <Link href="/community" className="setio-nav-link">
             Community
           </Link>
           <Link
-            href="/auth/login"
+            href="/auth/signup"
             className="setio-nav-link"
             style={{ color: "var(--text-main)" }}
           >
-            Login
+            Sign up
           </Link>
         </nav>
       </header>
@@ -70,7 +67,7 @@ export default function LoginPage() {
       <div className="setio-split-layout">
         <section className="setio-left-panel" style={{ padding: "0 48px" }}>
           <div className="setio-form-container">
-            <span className="setio-hero-label">Authentication V2.4</span>
+            {/* <span className="setio-hero-label">Authentication V2.4</span> */}
             <h1
               className="setio-hero-title"
               style={{ fontSize: "48px", lineHeight: 1.1 }}
@@ -100,7 +97,7 @@ export default function LoginPage() {
                 <input
                   type="email"
                   className="setio-form-input"
-                  placeholder="rider@setiovelo.com"
+                  placeholder="rider@pedalplanner.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required

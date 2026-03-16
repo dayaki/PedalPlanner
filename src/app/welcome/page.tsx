@@ -8,9 +8,9 @@ export default function WelcomePage() {
 
   return (
     <div className="setio-landing relative h-screen w-screen rounded-none">
-      <header className="setio-header absolute inset-x-0 top-0 z-[100] flex items-center justify-between px-12 py-10">
+      <header className="setio-header absolute inset-x-0 top-0 z-100 flex items-center justify-between px-12 py-10">
         <Link href="/" className="setio-brand-logo text-2xl">
-          SETIO®VELO
+          PEDAL®PLANNER
         </Link>
         <nav className="setio-nav-links gap-8">
           <Link href="/dashboard" className="setio-nav-link">
@@ -60,15 +60,15 @@ export default function WelcomePage() {
               </div>
             </div>
             <div className="mb-6 flex gap-4">
-              <span className="w-5 text-[11px] font-bold text-[var(--text-muted)] [font-family:var(--font-mono-setio)]">
+              <span className="w-5 text-[11px] font-bold text-(--text-muted) [font-family:var(--font-mono-setio)]">
                 03
               </span>
-              <div className="text-[13px] leading-[1.5] text-[var(--text-main)] [font-family:var(--font-mono-setio)]">
+              <div className="text-[13px] leading-normal text-(--text-main) [font-family:var(--font-mono-setio)]">
                 <strong className="mb-1 block text-[11px] uppercase tracking-[0.05em]">
                   Sync Telemetry
                 </strong>
-                Connect your VELO® device to overlay real-world performance
-                metrics onto the path.
+                Download and import your mapped route into your bike computer to
+                overlay real-world performance metrics onto the path.
               </div>
             </div>
           </div>

@@ -49,7 +49,9 @@ create index idx_routes_public on public.routes (is_public) where is_public = tr
 create index idx_routes_user_id on public.routes (user_id);
 
 -- Storage bucket for route photos
-insert into storage.buckets (id, name, public) values ('route-photos', 'route-photos', true);
+insert into storage.buckets (id, name, public)
+values ('route-photos', 'route-photos', true)
+on conflict (id) do nothing;
 
 -- Anyone can read route photos (public bucket)
 create policy "Public read access for route photos"

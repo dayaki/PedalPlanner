@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import { Loader2, X } from "lucide-react";
+import { appVersion } from "@/lib/utils";
+
+const PENDING_SIGNUP_EMAIL_KEY = "pending-signup-email";
 
 type ModalType = "tos" | "privacy" | null;
 
@@ -309,7 +312,8 @@ export default function SignupPage() {
       });
       if (error) throw error;
 
-      router.push(`/auth/confirm-email?email=${encodeURIComponent(email)}`);
+      window.localStorage.setItem(PENDING_SIGNUP_EMAIL_KEY, email);
+      router.push("/auth/confirm-email");
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred");
     } finally {
@@ -333,10 +337,7 @@ export default function SignupPage() {
             <Link href="/explore" className="setio-nav-link">
               Discover
             </Link>
-            <Link href="#" className="setio-nav-link">
-              Analysis
-            </Link>
-            <Link href="#" className="setio-nav-link">
+            <Link href="/community" className="setio-nav-link">
               Community
             </Link>
             <Link href="/auth/login" className="setio-nav-link">
@@ -356,7 +357,7 @@ export default function SignupPage() {
                 className="setio-hero-title"
                 style={{ fontSize: "48px", lineHeight: 1.1 }}
               >
-                Create your performance profile.
+                Create your pedal profile.
               </h1>
 
               <form onSubmit={handleSubmit}>
@@ -389,7 +390,7 @@ export default function SignupPage() {
                   <input
                     type="text"
                     className="setio-input-field"
-                    placeholder="Lachlan Morton"
+                    placeholder="Kelechi Ojo"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
@@ -581,7 +582,7 @@ export default function SignupPage() {
                   paddingRight: "16px",
                 }}
               >
-                <span className="setio-stat-val">V1.0.42</span>
+                <span className="setio-stat-val">V{appVersion}</span>
                 <span className="setio-stat-label">System Protocol</span>
               </div>
             </div>
